@@ -1,121 +1,556 @@
 {
-  "monitorStatus": "ready",
-  "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
-  "checkedAt": "2026-12-06T17:45:22.751Z",
+  "schemaVersion": 2,
+  "checkedAt": "2026-12-06T18:09:41.179Z",
   "sources": [
     {
-      "airline": "日本航空",
-      "url": "https://www.jal.co.jp/tw/zh-tw/",
+      "name": "Aviasales",
+      "url": "https://www.aviasales.com/",
+      "type": "fares",
+      "status": "pending",
+      "count": 0
+    },
+    {
+      "name": "台灣虎航",
+      "url": "https://www.tigerairtw.com/zh-TW/support/booking-tips",
+      "type": "official",
+      "status": "unreadable",
+      "count": 0
+    },
+    {
+      "name": "樂桃航空",
+      "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "捷星日本",
+      "url": "https://www.jetstar.com/tw/zh/deals",
+      "type": "official",
       "status": "error",
       "count": 0,
-      "error": "HTTP 403"
+      "detail": "robots.txt HTTP 503"
     },
     {
-      "airline": "全日空",
-      "url": "https://www.ana.co.jp/zh/tw/",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 9
+      "name": "亞洲航空",
+      "url": "https://newsroom.airasia.com/news/category/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87",
+      "type": "official",
+      "status": "read",
+      "count": 0
     },
     {
-      "airline": "越捷航空",
-      "url": "https://www.vietjetair.com/zh-TW",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 1
-    },
-    {
-      "airline": "樂桃航空",
-      "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 2
-    },
-    {
-      "airline": "台灣虎航",
-      "url": "https://www.tigerairtw.com/zh-TW/",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 1
-    },
-    {
-      "airline": "香港快運",
-      "url": "https://www.hkexpress.com/zh-TW",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 1
-    },
-    {
-      "airline": "亞洲航空",
-      "url": "https://newsroom.airasia.com/news?category=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87",
-      "status": "verified",
-      "count": 1,
-      "pagesChecked": 10
-    },
-    {
-      "airline": "酷航",
+      "name": "酷航",
       "url": "https://www.flyscoot.com/zhtw/tw-travel-deals",
-      "status": "unconfirmed",
+      "type": "official",
+      "status": "error",
       "count": 0,
-      "pagesChecked": 1
+      "detail": "fetch failed"
     },
     {
-      "airline": "捷星日本",
-      "url": "https://www.jetstar.com/tw/zh/home",
-      "status": "partial",
+      "name": "香港快運",
+      "url": "https://www.hkexpress.com/zh-tw/Offers/Promotions",
+      "type": "official",
+      "status": "error",
       "count": 0,
-      "pagesChecked": 1
+      "detail": "HTTP 404"
     },
     {
-      "airline": "星宇航空",
-      "url": "https://www.starlux-airlines.com/zh-TW",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 2
+      "name": "星宇航空",
+      "url": "https://www.starlux-airlines.com/zh-TW/about-us/media-center/2026news",
+      "type": "official",
+      "status": "read",
+      "count": 0
     },
     {
-      "airline": "中華航空",
-      "url": "https://www.china-airlines.com/tw/zh",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 9
+      "name": "長榮航空",
+      "url": "https://www.evaair.com/zh-tw/plan-and-book/special-offers/",
+      "type": "official",
+      "status": "read",
+      "count": 0
     },
     {
-      "airline": "長榮航空",
+      "name": "中華航空",
+      "url": "https://www.china-airlines.com/tw/zh/itinerary-booking/exclusive-offers/latest-events/index",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "robots.txt HTTP 403"
+    },
+    {
+      "name": "國泰航空",
+      "url": "https://news.cathaypacific.com/zh-TW",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "日本航空",
+      "url": "https://www.jal.co.jp/tw/zh-tw/deals/",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "ANA 全日空",
+      "url": "https://www.ana.co.jp/zh/tw/plan-book/promotions/",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "濟州航空",
+      "url": "https://www.jejuair.net/zh-tw/event/event.do",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "重新導向過多"
+    },
+    {
+      "name": "德威航空",
+      "url": "https://www.twayair.com/app/promotion/event",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "robots.txt 跨站重新導向"
+    },
+    {
+      "name": "真航空",
+      "url": "https://www.jinair.com/promotion/event",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "越捷航空",
+      "url": "https://www.vietjetair.com/zh-TW/pages/1331",
+      "type": "official",
+      "status": "unreadable",
+      "count": 0
+    },
+    {
+      "name": "泰國航空",
+      "url": "https://www.thaiairways.com/zh-tw/content/offers-Promotions/",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "宿霧航空",
+      "url": "https://www.cebupacificair.com/en-PH/pages/seat-sale",
+      "type": "official",
+      "status": "unreadable",
+      "count": 0
+    },
+    {
+      "name": "聯合新聞網",
+      "url": "https://udn.com/news/cate/2/6649",
+      "type": "media",
+      "status": "read",
+      "count": 1,
+      "pages": 2
+    },
+    {
+      "name": "udn 女子漾",
+      "url": "https://woman.udn.com/woman/amp/story/123162/9911380",
+      "type": "media",
+      "status": "read",
+      "count": 4,
+      "pages": 4
+    },
+    {
+      "name": "WalkerLand",
+      "url": "https://www.walkerland.com.tw/",
+      "type": "media",
+      "status": "read",
+      "count": 0,
+      "pages": 1
+    },
+    {
+      "name": "旅遊經",
+      "url": "https://www.travelrich.com.tw/",
+      "type": "media",
+      "status": "read",
+      "count": 0,
+      "pages": 1
+    },
+    {
+      "name": "旅遊咖",
+      "url": "https://blog.tripbaa.com/",
+      "type": "media",
+      "status": "read",
+      "count": 0,
+      "pages": 1
+    },
+    {
+      "name": "FlyCheapGo",
+      "url": "https://flycheapgo.com/promo/",
+      "type": "media",
+      "status": "read",
+      "count": 1,
+      "pages": 1
+    },
+    {
+      "name": "Skyscanner 編輯部",
+      "url": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures",
+      "type": "media",
+      "status": "read",
+      "count": 1,
+      "pages": 2
+    },
+    {
+      "name": "亞洲航空",
+      "url": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
+      "type": "official",
+      "status": "verified",
+      "count": 1
+    },
+    {
+      "name": "中華航空",
+      "url": "https://www.china-airlines.com/tw/zh/itinerary-booking/exclusive-offers/latest-events/exclusive-promotion-for-selected-members.html",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "robots.txt HTTP 403"
+    },
+    {
+      "name": "國泰航空",
+      "url": "https://www.cathaypacific.com/cx/zh_TW/offers/collection/special-promotion-from-taiwan.html",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "國泰航空",
+      "url": "https://news.cathaypacific.com/%E5%9C%8B%E6%B3%B0%E8%88%AA%E7%A9%BA%E6%8E%A8%E5%87%BA%E9%9B%9912%E6%9C%83%E5%93%A1%E7%8D%A8%E5%AE%B6%E5%84%AA%E6%83%A0-%E6%9A%A2%E9%81%8A%E9%A6%99%E6%B8%AF-%E6%9D%B1%E5%8C%97%E4%BA%9E%E6%9C%80%E9%AB%98%E4%BA%ABtwd600%E6%8A%98%E6%89%A3",
+      "type": "official",
+      "status": "verified",
+      "count": 1
+    },
+    {
+      "name": "星宇航空",
+      "url": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "type": "official",
+      "status": "verified",
+      "count": 5
+    },
+    {
+      "name": "日本航空",
+      "url": "https://www.jal.co.jp/tw/zh-tw/",
+      "type": "official",
+      "status": "error",
+      "count": 0,
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "香港快運",
+      "url": "https://www.hkexpress.com/zh-TW",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "越捷航空",
+      "url": "https://www.vietjetair.com/zh-TW",
+      "type": "official",
+      "status": "unreadable",
+      "count": 0
+    },
+    {
+      "name": "長榮航空",
       "url": "https://www.evaair.com/zh-tw/",
-      "status": "unconfirmed",
-      "count": 0,
-      "pagesChecked": 9
+      "type": "official",
+      "status": "read",
+      "count": 0
     },
     {
-      "airline": "國泰航空",
-      "url": "https://www.cathaypacific.com/cx/zh_TW.html",
-      "status": "unconfirmed",
+      "name": "Trip.com",
+      "url": "https://tw.trip.com/sale/w/4823/flight-deals.html",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "易遊網",
+      "url": "https://flight.eztravel.com.tw/activity/tigerair-taiwan-IT/",
+      "type": "official",
+      "status": "unreadable",
+      "count": 0
+    },
+    {
+      "name": "亞洲航空",
+      "url": "https://newsroom.airasia.com/news/itf-2026-tc",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "亞洲航空",
+      "url": "https://newsroom.airasia.com/news//up-to-30-off-in-its-all-seats-all-flights-tc",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "亞洲航空",
+      "url": "https://newsroom.airasia.com/news//airasia-teams-up-with-tat-to-ignite-domestic-tourism-following-lisas-footsteps-tc",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "泰國航空",
+      "url": "https://www.thaiairways.com/zh-tw/content/offers-Promotions/special-offers/mandai/",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "星宇航空",
+      "url": "https://www.starlux-airlines.com/flights/zh-tw/co-brand-card-promotions",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "星宇航空",
+      "url": "https://www.starlux-airlines.com/flights/zh-tw/flights-from-taiwan",
+      "type": "official",
+      "status": "read",
+      "count": 0
+    },
+    {
+      "name": "中華航空",
+      "url": "https://www.china-airlines.com/tw/zh/itinerary-booking/exclusive-offers/latest-events/global-student-promotion",
+      "type": "official",
+      "status": "error",
       "count": 0,
-      "pagesChecked": 1
+      "detail": "robots.txt HTTP 403"
     }
   ],
+  "fares": [],
   "promotions": [
     {
-      "id": "34e4386bd2a3a7d98a67",
+      "id": "093bbadadc38608cb56e",
       "airline": "亞洲航空",
+      "publisher": "亞洲航空",
       "title": "AirAsia歡慶25週年生日慶！全航線全航班機票75折起",
-      "region": "日本",
+      "kind": "limited",
+      "price": 2320,
+      "currency": "TWD",
+      "tax": "included",
+      "tripType": "one-way",
+      "discount": "75折起",
+      "codes": [],
       "regions": [
         "日本",
         "東南亞"
       ],
-      "destinationCity": "日本及東南亞等適用地區",
-      "price": 2320,
-      "currency": "TWD",
-      "taxIncluded": true,
+      "route": "從台灣出發前往馬來西亞、泰國、菲律賓、日本等熱門旅遊目的地",
       "saleStartAt": "2026-11-29T16:00:00.000Z",
-      "saleEndAt": "2026-12-07T16:00:00.000Z",
-      "lastVerifiedAt": "2026-12-06T17:45:18.451Z",
+      "saleEndAt": "2026-12-08T16:00:00.000Z",
+      "travelStart": "2027-01-11",
+      "travelEnd": "2027-10-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-08T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
-      "fareType": "台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示"
+      "discovery": [
+        {
+          "name": "Skyscanner 編輯部",
+          "url": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures"
+        }
+      ],
+      "legacyId": "34e4386bd2a3a7d98a67"
+    },
+    {
+      "id": "d9151a041c2de5042697",
+      "airline": "國泰航空",
+      "publisher": "國泰航空",
+      "title": "國泰航空推出雙12會員獨家優惠 ​ 暢遊香港、東北亞最高享TWD600折扣",
+      "kind": "code",
+      "price": null,
+      "currency": null,
+      "tax": "unknown",
+      "tripType": null,
+      "discount": "最高享TWD600折扣",
+      "codes": [
+        "CXHKGW26",
+        "CXJPNW26"
+      ],
+      "regions": [
+        "日本",
+        "港澳"
+      ],
+      "route": "台北或高雄往返香港機票、台北或高雄往返香港指定來回機票",
+      "saleStartAt": "2026-12-02T16:00:00.000Z",
+      "saleEndAt": "2026-12-31T16:00:00.000Z",
+      "travelStart": "2026-12-03",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-31T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://news.cathaypacific.com/%E5%9C%8B%E6%B3%B0%E8%88%AA%E7%A9%BA%E6%8E%A8%E5%87%BA%E9%9B%9912%E6%9C%83%E5%93%A1%E7%8D%A8%E5%AE%B6%E5%84%AA%E6%83%A0-%E6%9A%A2%E9%81%8A%E9%A6%99%E6%B8%AF-%E6%9D%B1%E5%8C%97%E4%BA%9E%E6%9C%80%E9%AB%98%E4%BA%ABtwd600%E6%8A%98%E6%89%A3",
+      "discovery": []
+    },
+    {
+      "id": "dce4787b45281cde9c2c",
+      "airline": "星宇航空",
+      "publisher": "雄獅旅遊",
+      "title": "東京來回限量搶購",
+      "kind": "limited",
+      "price": null,
+      "currency": null,
+      "discount": "買一送一",
+      "codes": [],
+      "tax": "included",
+      "tripType": "round-trip",
+      "regions": [
+        "日本"
+      ],
+      "route": "東京",
+      "saleStartAt": "2026-12-07T02:00:00.000Z",
+      "saleEndAt": null,
+      "travelStart": "2026-12-08",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-07T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "discovery": [
+        {
+          "name": "udn 女子漾",
+          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
+        }
+      ],
+      "eligibility": "限兩位成人同筆訂購，售完為止"
+    },
+    {
+      "id": "79c92dd9f07ff82c944d",
+      "airline": "星宇航空",
+      "publisher": "雄獅旅遊",
+      "title": "宮古島來回限量搶購",
+      "kind": "limited",
+      "price": 2888,
+      "currency": "TWD",
+      "discount": null,
+      "codes": [],
+      "tax": "included",
+      "tripType": "round-trip",
+      "regions": [
+        "日本"
+      ],
+      "route": "宮古島",
+      "saleStartAt": "2026-12-08T02:00:00.000Z",
+      "saleEndAt": null,
+      "travelStart": "2026-12-08",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-08T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "discovery": [
+        {
+          "name": "udn 女子漾",
+          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
+        }
+      ],
+      "eligibility": "限量，售完為止"
+    },
+    {
+      "id": "ee3631bc528b528a5f57",
+      "airline": "星宇航空",
+      "publisher": "雄獅旅遊",
+      "title": "釜山來回限量搶購",
+      "kind": "limited",
+      "price": null,
+      "currency": null,
+      "discount": "買一送一",
+      "codes": [],
+      "tax": "included",
+      "tripType": "round-trip",
+      "regions": [
+        "韓國"
+      ],
+      "route": "釜山",
+      "saleStartAt": "2026-12-09T02:00:00.000Z",
+      "saleEndAt": null,
+      "travelStart": "2026-12-08",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-09T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "discovery": [
+        {
+          "name": "udn 女子漾",
+          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
+        }
+      ],
+      "eligibility": "限兩位成人同筆訂購，售完為止"
+    },
+    {
+      "id": "9022e74693d750d51578",
+      "airline": "星宇航空",
+      "publisher": "雄獅旅遊",
+      "title": "吉隆坡來回限量搶購",
+      "kind": "limited",
+      "price": 2888,
+      "currency": "TWD",
+      "discount": null,
+      "codes": [],
+      "tax": "included",
+      "tripType": "round-trip",
+      "regions": [
+        "東南亞"
+      ],
+      "route": "吉隆坡",
+      "saleStartAt": "2026-12-10T02:00:00.000Z",
+      "saleEndAt": null,
+      "travelStart": "2026-12-08",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-10T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "discovery": [
+        {
+          "name": "udn 女子漾",
+          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
+        }
+      ],
+      "eligibility": "限量，售完為止"
+    },
+    {
+      "id": "62330040300ea4816d8d",
+      "airline": "星宇航空",
+      "publisher": "雄獅旅遊",
+      "title": "洛杉磯來回限量搶購",
+      "kind": "limited",
+      "price": null,
+      "currency": null,
+      "discount": "買一送一",
+      "codes": [],
+      "tax": "included",
+      "tripType": "round-trip",
+      "regions": [],
+      "route": "洛杉磯",
+      "saleStartAt": "2026-12-11T02:00:00.000Z",
+      "saleEndAt": null,
+      "travelStart": "2026-12-08",
+      "travelEnd": "2027-06-30",
+      "lastVerifiedAt": "2026-12-06T18:09:41.179Z",
+      "expiresAt": "2026-12-11T16:00:00.000Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
+      "discovery": [
+        {
+          "name": "udn 女子漾",
+          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
+        }
+      ],
+      "eligibility": "限兩位成人同筆訂購，售完為止"
     }
-  ],
-  "fares": []
+  ]
 }

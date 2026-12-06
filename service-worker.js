@@ -1,8 +1,10 @@
-const CACHE_NAME = 'soarvibe-v216'
+const CACHE_NAME = 'soarvibe-v217'
 /* Phase 1C.1 cache bust ??travel ledger network-first + auth/config network-first */
 const STATIC_ASSETS = [
   './index.html',
   './flight-radar.html',
+  './flight-radar.css?v=v217',
+  './flight-radar.js?v=v217',
   './manifest.json',
   './feature-flags.js',
   './firebase-config.js',
@@ -167,6 +169,15 @@ self.addEventListener('fetch', function (event) {
 
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (/\/flight-radar\.html$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(request, './flight-radar.html'));
+    return;
+  }
+  if (/\/flight-promotions\.json$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(request));
     return;
   }
 

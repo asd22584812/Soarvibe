@@ -1,0 +1,73 @@
+:root{color-scheme:light;--ink:#102a41;--muted:#50616f;--paper:#f8f5ee;--card:#fffdf8;--line:#dfd9cc;--price:#9e432a;--wash:#ece7da;font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit;max-width:100%}
+a,button,select,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #ad684d;outline-offset:3px}
+.shell{width:min(100%,690px);margin-inline:auto;padding-inline:max(17px,env(safe-area-inset-left)) max(17px,env(safe-area-inset-right))}
+.masthead{background:var(--ink);color:#fff9ec;padding-top:env(safe-area-inset-top);border-bottom:3px solid #c7a284}
+.header-inner{min-height:88px;display:flex;align-items:center;gap:13px}
+.back{height:44px;width:44px;display:grid;place-items:center;border:1px solid #708092;border-radius:50%;font:36px/1 Georgia,serif;text-decoration:none;padding-bottom:4px}
+.brand{font:11px/1.1 Georgia,serif;letter-spacing:.27em;text-decoration:none;color:#e4ceb6}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti TC","Noto Serif TC",Georgia,serif}
+h1{font-size:28px;line-height:1.16;letter-spacing:.06em}
+h2{font-size:22px;letter-spacing:.025em}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:13px}
+.tabs button{min-height:49px;position:relative;border:0;background:none;font-size:14px;font-weight:650;color:var(--muted);padding:5px 1px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;bottom:-1px;left:9%;right:9%;height:2px;background:var(--ink)}
+#saved-count{font-size:11px;margin-inline-start:3px}
+.filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:7px}
+.filter-grid label,.date-field{display:block;font-size:11px;font-weight:650;color:var(--muted);min-width:0}
+select,input[type=date],input[type=month]{display:block;min-width:0;min-height:41px;width:100%;margin-top:3px;padding:4px 7px;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:16px;text-align:start;color:var(--ink)}
+input[type=date],input[type=month]{appearance:none;-webkit-appearance:none}
+input::-webkit-date-and-time-value{text-align:left;min-width:0}
+.date-field{margin-bottom:7px}
+.section-head{align-items:baseline;display:flex;justify-content:space-between;gap:8px;margin:13px 0 7px}
+.sort-label select{width:auto;min-height:35px;font-size:12px;margin:0}
+.notice,.total,.meta,.empty small{font-size:12px;line-height:1.5;color:var(--muted)}
+.notice{margin-top:8px;border-left:2px solid #ae8263;padding-left:8px}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:11px 0 5px;border-bottom:1px solid var(--line);padding-bottom:5px;font-size:13px}
+.group-head strong{font-weight:720}
+.radar-group{margin-bottom:15px}
+.fare-card,.promo-card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:7px;padding:9px 9px 8px 11px;min-width:0}
+.fare-top,.fare-actions,.promo-top,.promo-actions{display:flex;justify-content:space-between;gap:7px;align-items:center}
+.fare-top,.promo-top{align-items:start}
+.route{font-size:16px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.fare-price,.promo-price{font:700 25px/1.05 Georgia,"Songti TC",serif;color:var(--price);white-space:nowrap;letter-spacing:-.02em;text-align:right}
+.fare-price small,.promo-price small{font:650 10px/1.2 system-ui,sans-serif;letter-spacing:0;margin-right:3px}
+.airport-line,.codes{font-size:12px;font-weight:650;letter-spacing:.045em;color:var(--muted);line-height:1.4}
+.airport-line{margin-top:1px}
+.itin{font-size:13px;line-height:1.5;font-weight:600;margin-top:3px}
+.meta{overflow-wrap:anywhere}
+.fare-actions,.promo-actions{border-top:1px solid var(--line);margin-top:5px;padding-top:2px}
+.actions{display:flex;gap:3px;align-items:center;flex:none}
+.action-link,.save,.more,.state-button{display:inline-flex;min-height:41px;align-items:center;justify-content:center;padding:3px 6px;background:none;border:0;border-radius:4px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
+.save{width:36px;font-size:23px;line-height:1;color:var(--price)}
+.action-link{text-underline-offset:3px;text-decoration:underline}
+.promo-title{font-size:15px;font-weight:740;line-height:1.34;margin:3px 0}
+.promo-label{font-size:12px;font-weight:700;color:var(--muted)}
+.promo-price{font-size:22px}
+.promo-price.discount{font-family:inherit;font-size:15px;white-space:normal;max-width:45%}
+.promo-info{display:grid;gap:2px}
+.codes{overflow-wrap:anywhere;font-family:ui-monospace,monospace;color:var(--price)}
+.more,.state-button{width:100%;border:1px solid var(--line);background:var(--wash);margin-top:5px}
+.empty{border:1px dashed var(--line);border-radius:7px;padding:15px;background:var(--card);font-size:14px;line-height:1.5}
+.empty small{display:block;margin-top:3px}
+.empty[data-phase=error]{border-color:#bd775d}
+details{border-top:1px solid var(--line);margin-top:12px;font-size:13px}
+summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:650}
+#source-panel{margin:19px 0 max(16px,env(safe-area-inset-bottom));color:var(--muted)}
+#source-results ul{list-style:none;padding-left:0;margin:5px 0 0}
+#source-results li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px}
+.cal-cell{min-height:39px;background:var(--wash);padding:3px 1px;text-align:center;font-size:11px;line-height:1.15}
+.cal-cell b{display:block;margin-top:3px;color:var(--price);font-size:10px}
+.cal-cell.blank{background:none}
+.calendar-months{margin:6px 0;padding:0;list-style:none}
+.calendar-months li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 1px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:360px){.shell{padding-inline:12px}.fare-price{font-size:22px}.route{font-size:14px}.actions{gap:0}}
