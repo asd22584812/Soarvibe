@@ -4,7 +4,14 @@ import {createHash} from 'node:crypto';
 const sources=[
  ['樂桃航空','https://www.flypeach.com/tw/um/specials/sale/sale',/\/tw\/um\/specials\/sale/],
  ['台灣虎航','https://www.tigerairtw.com/?language=zh-TW',/\/zh-TW\/news\/\d+/i],
- ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i]
+ ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i],
+ ['亞洲航空','https://www.airasia.com/aa/zh/tw',/\/(?:promotions|deals|newsroom)\//i],
+ ['酷航','https://www.flyscoot.com/zh-tw',/\/zh-tw\/(?:plan|promotions|deals)\/.*(?:sale|promo|deal)/i],
+ ['捷星日本','https://www.jetstar.com/tw/zh/home',/\/tw\/zh\/(?:deals|special-offers|sale)/i],
+ ['星宇航空','https://www.starlux-airlines.com/zh-TW',/\/zh-TW\/.*(?:promotion|campaign|offer)/i],
+ ['中華航空','https://www.china-airlines.com/tw/zh',/\/tw\/zh\/.*(?:promotion|offer|special)/i],
+ ['長榮航空','https://www.evaair.com/zh-tw/',/\/zh-tw\/.*(?:promotion|offer|special)/i],
+ ['國泰航空','https://www.cathaypacific.com/cx/zh_TW.html',/\/cx\/zh_TW\/.*(?:offer|promotion|deal)/i]
 ];
 const clean=s=>s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim();
 const datePattern=/(\d{4})[年\/.-]\s*(\d{1,2})[月\/.-]\s*(\d{1,2})日?\s*(?:[（(]?(?:上午|下午|晚上|晚間)?\s*)?(\d{1,2})[:：](\d{2})/g;
@@ -30,13 +37,14 @@ if(process.argv.includes('--test')){
  console.log('5 tests passed');
 }else{
  const checks=[],promotions=[];
- for(const [airline,url,pattern] of sources){
+ await Promise.all(sources.map(async ([airline,url,pattern])=>{
   try{const html=await get(url),found=[],errors=[];const pages=links(html,url,pattern).filter(x=>x!==url);
    found.push(...extract(html,airline,url));
    for(const page of pages){try{found.push(...extract(await get(page),airline,page))}catch(e){errors.push(String(e.message))}}
    promotions.push(...found);checks.push({airline,url,status:found.length?'verified':errors.length?'partial':'unconfirmed',count:found.length,pagesChecked:1+pages.length-errors.length});
   }catch(e){checks.push({airline,url,status:'error',count:0,error:String(e.message)})}
- }
+ }));
+ checks.sort((a,b)=>sources.findIndex(x=>x[0]===a.airline)-sources.findIndex(x=>x[0]===b.airline));
  const unique=[...new Map(promotions.map(p=>[p.id,p])).values()];
  await fs.writeFile(new URL('../flight-promotions.json',import.meta.url),JSON.stringify({monitorStatus:unique.length?'ready':'unconfirmed',coverage:'Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted',checkedAt:new Date().toISOString(),sources:checks,promotions:unique},null,2)+'\n');
  console.log(JSON.stringify(checks));
