@@ -1,7 +1,7 @@
 {
   "monitorStatus": "ready",
   "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
-  "checkedAt": "2026-12-06T13:02:44.997Z",
+  "checkedAt": "2026-12-06T13:05:18.197Z",
   "sources": [
     {
       "airline": "樂桃航空",
@@ -12,7 +12,7 @@
     },
     {
       "airline": "台灣虎航",
-      "url": "https://www.tigerairtw.com/?language=zh-TW",
+      "url": "https://www.tigerairtw.com/zh-TW/",
       "status": "unconfirmed",
       "count": 0,
       "pagesChecked": 1
@@ -90,7 +90,7 @@
       "taxIncluded": true,
       "saleStartAt": "2026-11-29T16:00:00.000Z",
       "saleEndAt": "2026-12-07T16:00:00.000Z",
-      "lastVerifiedAt": "2026-12-06T13:02:40.280Z",
+      "lastVerifiedAt": "2026-12-06T13:05:13.091Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
       "fareType": "台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示"
