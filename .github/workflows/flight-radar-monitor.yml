@@ -1,0 +1,40 @@
+name: Flight Radar monitor
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/flight-radar-monitor.mjs
+      - .github/workflows/flight-radar-monitor.yml
+permissions:
+  contents: write
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/flight-radar-monitor.mjs --test
+      - run: node scripts/flight-radar-monitor.mjs
+      - name: Publish verified feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flight-promotions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: refresh flight campaign verification"
+            git push origin HEAD:main
+          fi
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_SOARVIBE_885C8 }}'
+          channelId: live
+          projectId: soarvibe-885c8
