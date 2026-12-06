@@ -1,31 +1,78 @@
 {
   "monitorStatus": "unconfirmed",
-  "coverage": "Existing campaign verification only; discovery not implemented",
-  "checkedAt": "2026-12-06T07:59:32.481Z",
+  "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
+  "checkedAt": "2026-12-06T08:02:55.911Z",
   "sources": [
     {
       "airline": "樂桃航空",
       "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
+      "status": "partial",
+      "count": 0,
+      "pagesChecked": 1
+    },
+    {
+      "airline": "台灣虎航",
+      "url": "https://www.tigerairtw.com/?language=zh-TW",
       "status": "unconfirmed",
-      "count": 0
+      "count": 0,
+      "pagesChecked": 1
+    },
+    {
+      "airline": "香港快運",
+      "url": "https://www.hkexpress.com/zh-TW",
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 1
+    },
+    {
+      "airline": "亞洲航空",
+      "url": "https://www.airasia.com/aa/zh/tw",
+      "status": "error",
+      "count": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "airline": "酷航",
+      "url": "https://www.flyscoot.com/zh-tw",
+      "status": "error",
+      "count": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "airline": "捷星日本",
+      "url": "https://www.jetstar.com/tw/zh/home",
+      "status": "partial",
+      "count": 0,
+      "pagesChecked": 1
+    },
+    {
+      "airline": "星宇航空",
+      "url": "https://www.starlux-airlines.com/zh-TW",
+      "status": "partial",
+      "count": 0,
+      "pagesChecked": 1
+    },
+    {
+      "airline": "中華航空",
+      "url": "https://www.china-airlines.com/tw/zh",
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 9
+    },
+    {
+      "airline": "長榮航空",
+      "url": "https://www.evaair.com/zh-tw/",
+      "status": "error",
+      "count": 0,
+      "error": "fetch failed"
+    },
+    {
+      "airline": "國泰航空",
+      "url": "https://www.cathaypacific.com/cx/zh_TW.html",
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 1
     }
   ],
-  "promotions": [],
-  "candidates": [
-    {
-      "id": "peach-20261204-tpe-oka",
-      "airline": "樂桃航空",
-      "title": "輕鬆飛！樂享限時促銷",
-      "originAirport": "TPE",
-      "destinationAirport": "OKA",
-      "destinationCity": "沖繩",
-      "region": "日本",
-      "saleStartAt": "2026-12-04T12:00:00+08:00",
-      "saleEndAt": "2026-12-07T23:59:00+08:00",
-      "lastVerifiedAt": "2026-12-06T00:00:00+08:00",
-      "verificationStatus": "verified",
-      "sourceUrl": "https://www.flypeach.com/tw/um/specials/sale/sale",
-      "fareType": "指定航班，價格與適用日期請見官網"
-    }
-  ]
+  "promotions": []
 }
