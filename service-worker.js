@@ -1,7 +1,8 @@
-const CACHE_NAME = 'soarvibe-v208'
+const CACHE_NAME = 'soarvibe-v209'
 /* Phase 1C.1 cache bust ??travel ledger network-first + auth/config network-first */
 const STATIC_ASSETS = [
   './index.html',
+  './flight-radar.html',
   './manifest.json',
   './feature-flags.js',
   './firebase-config.js',
