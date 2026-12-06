@@ -6,7 +6,7 @@ const sources=[
  ['台灣虎航','https://www.tigerairtw.com/?language=zh-TW',/\/zh-TW\/news\/\d+/i],
  ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i],
  ['亞洲航空','https://newsroom.airasia.com/news?category=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87',/\/news\/.+/i],
- ['酷航','https://www.flyscoot.com/zh-tw',/\/zh-tw\/(?:plan|promotions|deals)\/.*(?:sale|promo|deal)/i],
+ ['酷航','https://www.flyscoot.com/zhtw/tw-travel-deals',/\/zh-tw\/(?:plan|promotions|deals)\/.*(?:sale|promo|deal)/i],
  ['捷星日本','https://www.jetstar.com/tw/zh/home',/\/tw\/zh\/(?:deals|special-offers|sale)/i],
  ['星宇航空','https://www.starlux-airlines.com/zh-TW',/\/zh-TW\/.*(?:promotion|campaign|offer)/i],
  ['中華航空','https://www.china-airlines.com/tw/zh',/\/tw\/zh\/.*(?:promotion|offer|special)/i],
@@ -18,7 +18,7 @@ const datePattern=/(\d{4})[年\/.-]\s*(\d{1,2})[月\/.-]\s*(\d{1,2})日?\s*(?:[�
 function dates(s){return [...s.matchAll(datePattern)].map(m=>{let h=+m[4];if(/下午|晚上|晚間/.test(m[0])&&h<12)h+=12;return Date.parse(m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+m[5]+':00+08:00')})}
 export function extract(html,airline,url,now=Date.now()){
  const t=clean(html),title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
- if(airline==='亞洲航空'){const m=t.match(/訂票期間[：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日至\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/);if(m&&/台灣出發/.test(t)&&/日本/.test(t)&&/優惠|促銷|折起/.test(title)){const iso=(y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');const start=Date.parse(iso(m[1],m[2],m[3])+'T00:00:00+08:00'),end=Date.parse(iso(m[4]||m[1],m[5],m[6])+'T00:00:00+08:00');if(start<end&&end>now&&end-start<31*86400000)return [{id:createHash('sha256').update(url).digest('hex').slice(0,20),airline,title,region:'日本',destinationCity:'日本及其他適用地區',saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'活動截止日未公布時間，保守於截止日開始停止展示；各航線票價見官網'}]}}
+ if(airline==='亞洲航空'){const m=t.match(/訂票期間[：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日至\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/);if(m&&/台灣出發/.test(t)&&/日本/.test(t)&&/優惠|促銷|折起/.test(title)){const iso=(y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');const start=Date.parse(iso(m[1],m[2],m[3])+'T00:00:00+08:00'),end=Date.parse(iso(m[4]||m[1],m[5],m[6])+'T00:00:00+08:00');if(start<end&&end>now&&end-start<31*86400000)return [{id:createHash('sha256').update(url).digest('hex').slice(0,20),airline,title,region:'日本',regions:['日本','東南亞'],destinationCity:'日本及東南亞等適用地區',...( /單程含稅TWD\s*2,320元起/.test(t)?{price:2320,currency:'TWD',taxIncluded:true}:{} ),saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示'}]}}
  if(!/促銷|限時|優惠|特價/.test(title)||/下次再見|活動已結束|促銷已結束/.test(t))return [];
  // Require an explicit Taiwan outbound statement and a bounded sale-period sentence.
  const sale=t.match(/(?:販售期間|銷售期間|購票期間|訂購期間|預訂期間|全員開賣期間)[：:\s]*([^。；;]{10,150})/);
@@ -35,7 +35,9 @@ if(process.argv.includes('--test')){
  assert.equal(extract(sample,'測試','https://example.com',Date.parse('2100-01-01')).length,0);
  assert.equal(extract(sample.replace('2099年12月7日23:59','日期未定'),'測試','https://example.com',0).length,0);
  assert.equal(links('<a href="/zh-TW/news/123">x</a><a href="https://evil.example/zh-TW/news/123">y</a>','https://example.com',/\/news\/\d+/).length,1);
- console.log('5 tests passed');
+ const aa='<h1>AirAsia生日慶優惠</h1><p>台灣出發前往日本。訂票期間：2026年11月30日至12月8日。單程含稅TWD 2,320元起</p>';
+ assert.equal(extract(aa,'亞洲航空','https://example.com',Date.parse('2026-12-06')).at(0)?.price,2320);
+ console.log('6 tests passed');
 }else{
  const checks=[],promotions=[];
  await Promise.all(sources.map(async ([airline,url,pattern])=>{
