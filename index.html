@@ -3441,9 +3441,10 @@
                             <span class="kkday-card-label">旅行帳本</span>
                             <span class="kkday-card-subtitle">記錄每一趟旅行的花費</span>
                         </button>
-                        <button type="button" class="kkday-affiliate-card" data-affiliate-type="attractions" aria-label="票券">
-                            <span class="kkday-card-emoji" aria-hidden="true">🎫</span>
-                            <span class="kkday-card-label">票券</span>
+                        <button type="button" class="kkday-affiliate-card" data-affiliate-type="flight-radar" aria-label="機票雷達">
+                            <span class="kkday-card-emoji" aria-hidden="true">✈️</span>
+                            <span class="kkday-card-label">機票雷達</span>
+                            <span class="kkday-card-subtitle">探索官方機票促銷</span>
                         </button>
                         <button type="button" class="kkday-affiliate-card" data-affiliate-type="forex" aria-label="匯率">
                             <span class="kkday-card-emoji" aria-hidden="true">💱</span>
@@ -7152,6 +7153,11 @@
             }
 
             function handleKkdayAffiliateClick(type) {
+                if (type === 'flight-radar') {
+                    closeKkdayAffiliateMenu();
+                    window.location.assign('./flight-radar.html');
+                    return;
+                }
                 if (type === 'travel-ledger') {
                     closeKkdayAffiliateMenu();
                     if (typeof openTravelLedger === 'function') {
