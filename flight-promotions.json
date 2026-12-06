@@ -1,7 +1,7 @@
 {
   "monitorStatus": "ready",
   "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
-  "checkedAt": "2026-12-06T13:01:34.561Z",
+  "checkedAt": "2026-12-06T13:02:03.949Z",
   "sources": [
     {
       "airline": "樂桃航空",
@@ -83,7 +83,7 @@
       "destinationCity": "日本及其他適用地區",
       "saleStartAt": "2026-11-29T16:00:00.000Z",
       "saleEndAt": "2026-12-07T16:00:00.000Z",
-      "lastVerifiedAt": "2026-12-06T13:01:30.923Z",
+      "lastVerifiedAt": "2026-12-06T13:01:59.697Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
       "fareType": "活動截止日未公布時間，保守於截止日開始停止展示；各航線票價見官網"
