@@ -1,7 +1,17 @@
 {
-  "monitorStatus": "ready",
-  "coverage": "manual verification; automated monitoring not enabled",
-  "promotions": [
+  "monitorStatus": "unconfirmed",
+  "coverage": "Existing campaign verification only; discovery not implemented",
+  "checkedAt": "2026-12-06T07:59:32.481Z",
+  "sources": [
+    {
+      "airline": "樂桃航空",
+      "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
+      "status": "unconfirmed",
+      "count": 0
+    }
+  ],
+  "promotions": [],
+  "candidates": [
     {
       "id": "peach-20261204-tpe-oka",
       "airline": "樂桃航空",
