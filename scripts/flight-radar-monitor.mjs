@@ -1,42 +1,43 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const file = new URL('../flight-promotions.json', import.meta.url);
-const sources = [{airline:'樂桃航空',url:'https://www.flypeach.com/tw/um/specials/sale/sale'}];
-export function verifyCampaign(html,p,now=Date.now()){
-  const plain=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-  const end=Date.parse(p.saleEndAt);
-  if(!Number.isFinite(end)||end<=now)return false;
-  // Require explicit campaign title, route and deadline; never infer a new campaign.
-  const d=new Date(end+8*3600000), month=d.getUTCMonth()+1, day=d.getUTCDate();
-  const date=new RegExp('(?:'+month+'\\s*月\\s*'+day+'\\s*日|'+month+'\\s*[/.-]\\s*'+day+'(?!\\d))');
-  return !!p.title && plain.includes(p.title) && !!p.destinationCity && plain.includes(p.destinationCity) && /桃園|TPE/.test(plain) && date.test(plain) && /23\s*[:：]\s*59/.test(plain);
+import {createHash} from 'node:crypto';
+const sources=[
+ ['樂桃航空','https://www.flypeach.com/tw/um/specials/sale/sale',/\/tw\/um\/specials\/sale/],
+ ['台灣虎航','https://www.tigerairtw.com/?language=zh-TW',/\/zh-TW\/news\/\d+/i],
+ ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i]
+];
+const clean=s=>s.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim();
+const datePattern=/(\d{4})[年\/.-]\s*(\d{1,2})[月\/.-]\s*(\d{1,2})日?\s*(?:[（(]?(?:上午|下午|晚上|晚間)?\s*)?(\d{1,2})[:：](\d{2})/g;
+function dates(s){return [...s.matchAll(datePattern)].map(m=>{let h=+m[4];if(/下午|晚上|晚間/.test(m[0])&&h<12)h+=12;return Date.parse(m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+m[5]+':00+08:00')})}
+export function extract(html,airline,url,now=Date.now()){
+ const t=clean(html),title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
+ if(!/促銷|限時|優惠|特價/.test(title)||/下次再見|活動已結束|促銷已結束/.test(t))return [];
+ // Require an explicit Taiwan outbound statement and a bounded sale-period sentence.
+ const sale=t.match(/(?:販售期間|銷售期間|購票期間|訂購期間|預訂期間|全員開賣期間)[：:\s]*([^。；;]{10,150})/);
+ if(!sale||!/台灣出發|台灣(?:各地|地區)出發|由(?:台北|桃園|高雄|台中)出發/.test(t))return [];
+ const ds=dates(sale[1]);if(ds.length!==2||!ds.every(Number.isFinite)||ds[0]>=ds[1]||ds[1]<=now||ds[1]-ds[0]>31*86400000)return [];
+ return [{id:createHash('sha256').update(airline+title+ds[0]).digest('hex').slice(0,20),airline,title,originAirport:'',region:'',destinationCity:'',saleStartAt:new Date(ds[0]).toISOString(),saleEndAt:new Date(ds[1]).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'適用航線、價格及資格以官方公告為準'}];
 }
+function links(html,base,pattern){const origin=new URL(base).origin;return [...new Set([...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].flatMap(m=>{try{const u=new URL(m[1],base);u.hash='';return u.origin===origin&&pattern.test(u.pathname)?[u.href]:[]}catch{return []}}))].slice(0,8)}
+async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:'error',headers:{'User-Agent':'SOARVIBE Flight Radar/1.0'}});if(!r.ok)throw Error('HTTP '+r.status);return r.text()}
 if(process.argv.includes('--test')){
- const p={title:'測試活動',destinationCity:'沖繩',saleEndAt:'2099-12-07T23:59:00+08:00'};
- assert(verifyCampaign('<p>測試活動 桃園 沖繩 12/7 23:59</p>',p,0));
- assert(!verifyCampaign('<p>測試活動 桃園 沖繩</p>',p,0));
- assert(!verifyCampaign('<script>測試活動 桃園 沖繩 12/7 23:59</script>',p,0));
- assert(!verifyCampaign('測試活動 桃園 沖繩 12/7 23:59',p,Date.parse('2100-01-01')));
- console.log('4 tests passed');
+ const sample='<h1>限時促銷</h1><p>台灣出發。販售期間：2099年12月4日12:00至2099年12月7日23:59。</p>';
+ assert.equal(extract(sample,'測試','https://example.com',0).length,1);
+ assert.equal(extract(sample.replace('台灣出發','日本出發'),'測試','https://example.com',0).length,0);
+ assert.equal(extract(sample,'測試','https://example.com',Date.parse('2100-01-01')).length,0);
+ assert.equal(extract(sample.replace('2099年12月7日23:59','日期未定'),'測試','https://example.com',0).length,0);
+ assert.equal(links('<a href="/zh-TW/news/123">x</a><a href="https://evil.example/zh-TW/news/123">y</a>','https://example.com',/\/news\/\d+/).length,1);
+ console.log('5 tests passed');
 }else{
- const old=JSON.parse(await fs.readFile(file,'utf8')),now=Date.now(),results=[],checks=[];
- for(const source of sources){
-  try{
-   const res=await fetch(source.url,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'SOARVIBE Flight Radar/1.0 (public promotion verification)'}});
-   if(!res.ok)throw Error('HTTP '+res.status);
-   const html=await res.text();
-   if(html.length<500)throw Error('Incomplete response');
-   let count=0;
-   for(const p of old.candidates||old.promotions||[]){
-    if(p.sourceUrl!==source.url||p.airline!==source.airline)continue;
-    if(verifyCampaign(html,p,now)){results.push({...p,lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified'});count++;}
-   }
-   checks.push({airline:source.airline,url:source.url,status:count?'verified':'unconfirmed',count});
-  }catch(e){checks.push({airline:source.airline,url:source.url,status:'error',error:String(e.message)});}
+ const checks=[],promotions=[];
+ for(const [airline,url,pattern] of sources){
+  try{const html=await get(url),found=[],errors=[];const pages=links(html,url,pattern).filter(x=>x!==url);
+   found.push(...extract(html,airline,url));
+   for(const page of pages){try{found.push(...extract(await get(page),airline,page))}catch(e){errors.push(String(e.message))}}
+   promotions.push(...found);checks.push({airline,url,status:found.length?'verified':errors.length?'partial':'unconfirmed',count:found.length,pagesChecked:1+pages.length-errors.length});
+  }catch(e){checks.push({airline,url,status:'error',count:0,error:String(e.message)})}
  }
- const next={monitorStatus:checks.some(c=>c.status==='verified')?'ready':'unconfirmed',coverage:'Existing campaign verification only; discovery not implemented',checkedAt:new Date(now).toISOString(),sources:checks,promotions:results};
- // Keep candidate metadata separate from public verified results for subsequent retries.
- next.candidates=(old.candidates||old.promotions||[]).filter(p=>Date.parse(p.saleEndAt)>now);
- await fs.writeFile(file,JSON.stringify(next,null,2)+'\n');
+ const unique=[...new Map(promotions.map(p=>[p.id,p])).values()];
+ await fs.writeFile(new URL('../flight-promotions.json',import.meta.url),JSON.stringify({monitorStatus:unique.length?'ready':'unconfirmed',coverage:'Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted',checkedAt:new Date().toISOString(),sources:checks,promotions:unique},null,2)+'\n');
  console.log(JSON.stringify(checks));
 }
