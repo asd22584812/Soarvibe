@@ -1,4 +1,4 @@
-const CACHE_NAME = 'soarvibe-v209'
+const CACHE_NAME = 'soarvibe-v212'
 /* Phase 1C.1 cache bust ??travel ledger network-first + auth/config network-first */
 const STATIC_ASSETS = [
   './index.html',
