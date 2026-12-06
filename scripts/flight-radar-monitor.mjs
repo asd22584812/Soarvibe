@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const sources=[
  ['樂桃航空','https://www.flypeach.com/tw/um/specials/sale/sale',/\/tw\/um\/specials\/sale/],
- ['台灣虎航','https://www.tigerairtw.com/?language=zh-TW',/\/zh-TW\/news\/\d+/i],
+ ['台灣虎航','https://www.tigerairtw.com/zh-TW/',/\/zh-TW\/news\/\d+/i],
  ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i],
  ['亞洲航空','https://newsroom.airasia.com/news?category=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87',/\/news\/.+/i],
  ['酷航','https://www.flyscoot.com/zhtw/tw-travel-deals',/\/zh-tw\/(?:plan|promotions|deals)\/.*(?:sale|promo|deal)/i],
@@ -18,6 +18,13 @@ const datePattern=/(\d{4})[年\/.-]\s*(\d{1,2})[月\/.-]\s*(\d{1,2})日?\s*(?:[�
 function dates(s){return [...s.matchAll(datePattern)].map(m=>{let h=+m[4];if(/下午|晚上|晚間/.test(m[0])&&h<12)h+=12;return Date.parse(m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')+'T'+String(h).padStart(2,'0')+':'+m[5]+':00+08:00')})}
 export function extract(html,airline,url,now=Date.now()){
  const t=clean(html),title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'');
+ if(airline==='樂桃航空'){
+ const m=t.match(/販售期間[】〗：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日\s*(\d{1,2}:\d{2})\s*[〜～~至－–-]\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日\s*(\d{1,2}:\d{2})\s*\(TST\)/);
+ if(m&&/台灣|台北|桃園|高雄/.test(t)&&/日本/.test(t)&&/促銷|優惠/.test(t)){
+ const dt=(y,m,d,h)=>Date.parse(y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')+'T'+h.padStart(5,'0')+':00+08:00');
+ const start=dt(m[1],m[2],m[3],m[4]),end=dt(m[5]||m[1],m[6],m[7],m[8]);
+ if(start<end&&end>now&&end-start<31*86400000&&/\/specials\/sale\/sale/.test(url))return [{id:createHash('sha256').update(airline+start).digest('hex').slice(0,20),airline,title:'樂桃航空限時促銷',region:'日本',destinationCity:'日本指定航線',saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'詳細航線與票價以官方活動頁為準'}];
+ }}
  if(airline==='亞洲航空'){const m=t.match(/訂票期間[：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日至\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/);if(m&&/台灣出發/.test(t)&&/日本/.test(t)&&/優惠|促銷|折起/.test(title)){const iso=(y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');const start=Date.parse(iso(m[1],m[2],m[3])+'T00:00:00+08:00'),end=Date.parse(iso(m[4]||m[1],m[5],m[6])+'T00:00:00+08:00');if(start<end&&end>now&&end-start<31*86400000)return [{id:createHash('sha256').update(url).digest('hex').slice(0,20),airline,title,region:'日本',regions:['日本','東南亞'],destinationCity:'日本及東南亞等適用地區',...( /單程含稅TWD\s*2,320元起/.test(t)?{price:2320,currency:'TWD',taxIncluded:true}:{} ),saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示'}]}}
  if(!/促銷|限時|優惠|特價/.test(title)||/下次再見|活動已結束|促銷已結束/.test(t))return [];
  // Require an explicit Taiwan outbound statement and a bounded sale-period sentence.
