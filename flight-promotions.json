@@ -1,8 +1,29 @@
 {
-  "monitorStatus": "ready",
+  "monitorStatus": "unconfirmed",
   "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
-  "checkedAt": "2026-12-06T17:08:16.914Z",
+  "checkedAt": "2026-12-06T17:40:36.971Z",
   "sources": [
+    {
+      "airline": "日本航空",
+      "url": "https://www.jal.co.jp/tw/zh-tw/",
+      "status": "error",
+      "count": 0,
+      "error": "HTTP 403"
+    },
+    {
+      "airline": "全日空",
+      "url": "https://www.ana.co.jp/zh/tw/",
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 9
+    },
+    {
+      "airline": "越捷航空",
+      "url": "https://www.vietjetair.com/zh-TW",
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 1
+    },
     {
       "airline": "樂桃航空",
       "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
@@ -27,9 +48,9 @@
     {
       "airline": "亞洲航空",
       "url": "https://newsroom.airasia.com/news?category=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87",
-      "status": "verified",
-      "count": 1,
-      "pagesChecked": 10
+      "status": "unconfirmed",
+      "count": 0,
+      "pagesChecked": 9
     },
     {
       "airline": "酷航",
@@ -74,26 +95,5 @@
       "pagesChecked": 1
     }
   ],
-  "promotions": [
-    {
-      "id": "34e4386bd2a3a7d98a67",
-      "airline": "亞洲航空",
-      "title": "AirAsia歡慶25週年生日慶！全航線全航班機票75折起",
-      "region": "日本",
-      "regions": [
-        "日本",
-        "東南亞"
-      ],
-      "destinationCity": "日本及東南亞等適用地區",
-      "price": 2320,
-      "currency": "TWD",
-      "taxIncluded": true,
-      "saleStartAt": "2026-11-29T16:00:00.000Z",
-      "saleEndAt": "2026-12-07T16:00:00.000Z",
-      "lastVerifiedAt": "2026-12-06T17:08:10.794Z",
-      "verificationStatus": "verified",
-      "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
-      "fareType": "台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示"
-    }
-  ]
+  "promotions": []
 }
