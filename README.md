@@ -61,3 +61,7 @@ GitHub Pages **不再是正式 PWA 主站**，僅作備援／開發鏡像：
 - `service-worker.js` — 離線快取
 - `bg.png` — 背景圖
 - `soarvibe-logo.png` — Logo / App 圖示
+
+## Flight Radar v209 rollback baseline
+
+Before Flight Radar changes: `c565fb6351e558370ddeda4947e672756022fc9d` (v208). Revert feature commits and redeploy Firebase Hosting to restore the previous application; review any database changes separately.
