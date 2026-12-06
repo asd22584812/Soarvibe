@@ -36,6 +36,15 @@ export function extract(html,airline,url,now=Date.now()){
  const ds=dates(sale[1]);if(ds.length!==2||!ds.every(Number.isFinite)||ds[0]>=ds[1]||ds[1]<=now||ds[1]-ds[0]>31*86400000)return [];
  return [{id:createHash('sha256').update(airline+title+ds[0]).digest('hex').slice(0,20),airline,title,originAirport:'',region:'',destinationCity:'',saleStartAt:new Date(ds[0]).toISOString(),saleEndAt:new Date(ds[1]).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'適用航線、價格及資格以官方公告為準'}];
 }
+export function extractFares(html,url,now=Date.now()){
+ const t=clean(html),out=[];
+ if(!/單人單程未稅/.test(t))return out;
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date(now));
+ for(const m of t.matchAll(/(\d{4}\/\d{2}\/\d{2})\s*由\s*([A-Z]{3})\s*([^。]{1,40}?)\s*出發\s*([A-Z]{3})\s*([^。]{1,40}?)\s*TWD\s*([\d,]+)\s*起/g)){
+ const date=m[1].replaceAll('/','-'),price=Number(m[6].replaceAll(',',''));if(date<today||!Number.isFinite(price)||price<=0)continue;
+ out.push({airline:'台灣虎航',originAirport:m[2],destinationAirport:m[4],destinationCity:m[5].trim(),departureDate:date,price,currency:'TWD',taxIncluded:false,fareType:'單人單程未稅起價',sourceUrl:url,lastVerifiedAt:new Date(now).toISOString()});
+ }return out;
+}
 function links(html,base,pattern){const origin=new URL(base).origin;return [...new Set([...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].flatMap(m=>{try{const u=new URL(m[1],base);u.hash='';return u.origin===origin&&pattern.test(u.pathname)?[u.href]:[]}catch{return []}}))].slice(0,8)}
 async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:'follow',headers:{'User-Agent':'SOARVIBE Flight Radar/1.0'}});if(!r.ok)throw Error('HTTP '+r.status);if(new URL(r.url).origin!==new URL(url).origin)throw Error('Cross-origin redirect');return r.text()}
 if(process.argv.includes('--test')){
@@ -47,11 +56,13 @@ if(process.argv.includes('--test')){
  assert.equal(links('<a href="/zh-TW/news/123">x</a><a href="https://evil.example/zh-TW/news/123">y</a>','https://example.com',/\/news\/\d+/).length,1);
  const aa='<h1>AirAsia生日慶優惠</h1><p>台灣出發前往日本。訂票期間：2026年11月30日至12月8日。單程含稅TWD 2,320元起</p>';
  assert.equal(extract(aa,'亞洲航空','https://example.com',Date.parse('2026-12-06')).at(0)?.price,2320);
- console.log('6 tests passed');
+ assert.equal(extractFares('2099/12/09 由 TPE 台北(桃園) 出發 OIT 大分 TWD 2,199 起 以上票價為單人單程未稅之票價','https://www.tigerairtw.com/zh-TW/',0)[0]?.price,2199);
+ console.log('7 tests passed');
 }else{
- const checks=[],promotions=[];
+ const checks=[],promotions=[],fares=[];
  await Promise.all(sources.map(async ([airline,url,pattern])=>{
-  try{const html=await get(url),found=[],errors=[];const pages=links(html,url,pattern).filter(x=>x!==url);
+  try{const html=await get(url),found=[],errors=[];if(airline==='台灣虎航')fares.push(...extractFares(html,url));const pages=links(html,url,pattern).filter(x=>x!==url);
+   if(airline==='亞洲航空')pages.unshift('https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw');
    found.push(...extract(html,airline,url));
    for(const page of pages){try{found.push(...extract(await get(page),airline,page))}catch(e){errors.push(String(e.message))}}
    promotions.push(...found);checks.push({airline,url,status:found.length?'verified':errors.length?'partial':'unconfirmed',count:found.length,pagesChecked:1+pages.length-errors.length});
@@ -59,6 +70,6 @@ if(process.argv.includes('--test')){
  }));
  checks.sort((a,b)=>sources.findIndex(x=>x[0]===a.airline)-sources.findIndex(x=>x[0]===b.airline));
  const unique=[...new Map(promotions.map(p=>[p.id,p])).values()];
- await fs.writeFile(new URL('../flight-promotions.json',import.meta.url),JSON.stringify({monitorStatus:unique.length?'ready':'unconfirmed',coverage:'Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted',checkedAt:new Date().toISOString(),sources:checks,promotions:unique},null,2)+'\n');
+ await fs.writeFile(new URL('../flight-promotions.json',import.meta.url),JSON.stringify({monitorStatus:unique.length?'ready':'unconfirmed',coverage:'Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted',checkedAt:new Date().toISOString(),sources:checks,promotions:unique,fares},null,2)+'\n');
  console.log(JSON.stringify(checks));
 }
