@@ -1,4 +1,21 @@
 {
-  "monitorStatus": "not_configured",
-  "promotions": []
+  "monitorStatus": "ready",
+  "coverage": "manual verification; automated monitoring not enabled",
+  "promotions": [
+    {
+      "id": "peach-20261204-tpe-oka",
+      "airline": "樂桃航空",
+      "title": "輕鬆飛！樂享限時促銷",
+      "originAirport": "TPE",
+      "destinationAirport": "OKA",
+      "destinationCity": "沖繩",
+      "region": "日本",
+      "saleStartAt": "2026-12-04T12:00:00+08:00",
+      "saleEndAt": "2026-12-07T23:59:00+08:00",
+      "lastVerifiedAt": "2026-12-06T00:00:00+08:00",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://www.flypeach.com/tw/um/specials/sale/sale",
+      "fareType": "指定航班，價格與適用日期請見官網"
+    }
+  ]
 }
