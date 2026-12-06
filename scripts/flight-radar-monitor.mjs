@@ -2,6 +2,9 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const sources=[
+ ['日本航空','https://www.jal.co.jp/tw/zh-tw/',/\/tw\/zh-tw\/.*(?:campaign|offer|promotion)/i],
+ ['全日空','https://www.ana.co.jp/zh/tw/',/\/zh\/tw\/.*(?:campaign|offer|promotion)/i],
+ ['越捷航空','https://www.vietjetair.com/zh-TW',/\/zh-TW\/.*(?:promotion|news|offer)/i],
  ['樂桃航空','https://www.flypeach.com/tw/um/specials/sale/sale',/\/tw\/um\/specials\/sale/],
  ['台灣虎航','https://www.tigerairtw.com/zh-TW/',/\/zh-TW\/news\/\d+/i],
  ['香港快運','https://www.hkexpress.com/zh-TW',/\/zh-tw\/(?:offers\/campaigns|about-us\/media-centre)\//i],
@@ -25,10 +28,10 @@ export function extract(html,airline,url,now=Date.now()){
  const start=dt(m[1],m[2],m[3],m[4]),end=dt(m[5]||m[1],m[6],m[7],m[8]);
  if(start<end&&end>now&&end-start<31*86400000&&/\/specials\/sale\/sale/.test(url))return [{id:createHash('sha256').update(airline+start).digest('hex').slice(0,20),airline,title:'樂桃航空限時促銷',region:'日本',destinationCity:'日本指定航線',saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'詳細航線與票價以官方活動頁為準'}];
  }}
- if(airline==='亞洲航空'){const m=t.match(/訂票期間[：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日至\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/);if(m&&/台灣出發/.test(t)&&/日本/.test(t)&&/優惠|促銷|折起/.test(title)){const iso=(y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');const start=Date.parse(iso(m[1],m[2],m[3])+'T00:00:00+08:00'),end=Date.parse(iso(m[4]||m[1],m[5],m[6])+'T00:00:00+08:00');if(start<end&&end>now&&end-start<31*86400000)return [{id:createHash('sha256').update(url).digest('hex').slice(0,20),airline,title,region:'日本',regions:['日本','東南亞'],destinationCity:'日本及東南亞等適用地區',...( /單程含稅TWD\s*2,320元起/.test(t)?{price:2320,currency:'TWD',taxIncluded:true}:{} ),saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示'}]}}
+ if(airline==='亞洲航空'){const m=t.match(/訂票期間[：:\s]*(\d{4})年(\d{1,2})月(\d{1,2})日至\s*(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/);if(m&&/台灣出發/.test(t)&&/日本/.test(t)&&/優惠|促銷|折起/.test(title)){const iso=(y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');const start=Date.parse(iso(m[1],m[2],m[3])+'T00:00:00+08:00'),end=Date.parse(iso(m[4]||m[1],m[5],m[6])+'T00:00:00+08:00');if(start<end&&end>now&&end-start<31*86400000)return [{id:createHash('sha256').update(url).digest('hex').slice(0,20),airline,title,region:'日本',regions:['日本','東南亞'],destinationCity:'日本及東南亞等適用地區',...(()=>{const p=t.match(/單程含稅\s*TWD\s*([\d,]+)\s*元起/);return p?{price:Number(p[1].replaceAll(',','')),currency:'TWD',taxIncluded:true}:{}})(),saleStartAt:new Date(start).toISOString(),saleEndAt:new Date(end).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'台灣出發單程最低價，非日本指定航線價格；截止日時間未公布，保守提前停止展示'}]}}
  if(!/促銷|限時|優惠|特價/.test(title)||/下次再見|活動已結束|促銷已結束/.test(t))return [];
  // Require an explicit Taiwan outbound statement and a bounded sale-period sentence.
- const sale=t.match(/(?:販售期間|銷售期間|購票期間|訂購期間|預訂期間|全員開賣期間)[：:\s]*([^。；;]{10,150})/);
+ const sale=t.match(/(?:販售期間|銷售期間|購票期間|訂購期間|預訂期間|訂票期間|促銷期間|全員開賣期間)[：:\s]*([^。；;]{10,150})/);
  if(!sale||!/台灣出發|台灣(?:各地|地區)出發|由(?:台北|桃園|高雄|台中)出發/.test(t))return [];
  const ds=dates(sale[1]);if(ds.length!==2||!ds.every(Number.isFinite)||ds[0]>=ds[1]||ds[1]<=now||ds[1]-ds[0]>31*86400000)return [];
  return [{id:createHash('sha256').update(airline+title+ds[0]).digest('hex').slice(0,20),airline,title,originAirport:'',region:'',destinationCity:'',saleStartAt:new Date(ds[0]).toISOString(),saleEndAt:new Date(ds[1]).toISOString(),lastVerifiedAt:new Date(now).toISOString(),verificationStatus:'verified',sourceUrl:url,fareType:'適用航線、價格及資格以官方公告為準'}];
@@ -48,7 +51,7 @@ if(process.argv.includes('--test')){
 }else{
  const checks=[],promotions=[];
  await Promise.all(sources.map(async ([airline,url,pattern])=>{
-  try{const html=await get(url),found=[],errors=[];const pages=links(html,url,pattern).filter(x=>x!==url);if(airline==='亞洲航空')pages.unshift('https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw');
+  try{const html=await get(url),found=[],errors=[];const pages=links(html,url,pattern).filter(x=>x!==url);
    found.push(...extract(html,airline,url));
    for(const page of pages){try{found.push(...extract(await get(page),airline,page))}catch(e){errors.push(String(e.message))}}
    promotions.push(...found);checks.push({airline,url,status:found.length?'verified':errors.length?'partial':'unconfirmed',count:found.length,pagesChecked:1+pages.length-errors.length});
