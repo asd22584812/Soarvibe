@@ -1,14 +1,14 @@
 {
-  "monitorStatus": "unconfirmed",
+  "monitorStatus": "ready",
   "coverage": "Strict campaign discovery; only explicitly dated Taiwan outbound offers; route and price not extracted",
-  "checkedAt": "2026-12-06T08:02:55.911Z",
+  "checkedAt": "2026-12-06T13:01:34.561Z",
   "sources": [
     {
       "airline": "樂桃航空",
       "url": "https://www.flypeach.com/tw/um/specials/sale/sale",
-      "status": "partial",
+      "status": "unconfirmed",
       "count": 0,
-      "pagesChecked": 1
+      "pagesChecked": 2
     },
     {
       "airline": "台灣虎航",
@@ -26,10 +26,10 @@
     },
     {
       "airline": "亞洲航空",
-      "url": "https://www.airasia.com/aa/zh/tw",
-      "status": "error",
-      "count": 0,
-      "error": "HTTP 404"
+      "url": "https://newsroom.airasia.com/news?category=%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87",
+      "status": "verified",
+      "count": 1,
+      "pagesChecked": 10
     },
     {
       "airline": "酷航",
@@ -48,9 +48,9 @@
     {
       "airline": "星宇航空",
       "url": "https://www.starlux-airlines.com/zh-TW",
-      "status": "partial",
+      "status": "unconfirmed",
       "count": 0,
-      "pagesChecked": 1
+      "pagesChecked": 2
     },
     {
       "airline": "中華航空",
@@ -62,9 +62,9 @@
     {
       "airline": "長榮航空",
       "url": "https://www.evaair.com/zh-tw/",
-      "status": "error",
+      "status": "unconfirmed",
       "count": 0,
-      "error": "fetch failed"
+      "pagesChecked": 9
     },
     {
       "airline": "國泰航空",
@@ -74,5 +74,19 @@
       "pagesChecked": 1
     }
   ],
-  "promotions": []
+  "promotions": [
+    {
+      "id": "34e4386bd2a3a7d98a67",
+      "airline": "亞洲航空",
+      "title": "AirAsia歡慶25週年生日慶！全航線全航班機票75折起",
+      "region": "日本",
+      "destinationCity": "日本及其他適用地區",
+      "saleStartAt": "2026-11-29T16:00:00.000Z",
+      "saleEndAt": "2026-12-07T16:00:00.000Z",
+      "lastVerifiedAt": "2026-12-06T13:01:30.923Z",
+      "verificationStatus": "verified",
+      "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
+      "fareType": "活動截止日未公布時間，保守於截止日開始停止展示；各航線票價見官網"
+    }
+  ]
 }
