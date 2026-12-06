@@ -10,11 +10,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: firebase-hosting-live
+  group: flight-radar-monitor
   cancel-in-progress: false
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +32,7 @@ jobs:
           git add flight-promotions.json
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh flight campaign verification"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - uses: FirebaseExtended/action-hosting-deploy@v0
