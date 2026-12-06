@@ -38,6 +38,8 @@ test('campaign dates honor Taipei time and separate travel from booking', () => 
   const [row] = extractPromotions(sample,promo,now);
   assert.equal(row.saleEndAt,'2026-12-08T16:00:00.000Z');
   assert.equal(row.travelStart,'2027-01-11');
+  assert.equal(row.saleStartHasTime,false);
+  assert.equal(row.saleEndHasTime,false);
   assert.equal(row.price,2320);
   assert.equal(extractPromotions(sample,promo,Date.parse(row.saleEndAt)).length,0);
   assert.equal(readPeriod('2026/12/31 21:00～1/2 23:59',2026).end.iso,'2027-01-02');

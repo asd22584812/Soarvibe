@@ -5,6 +5,7 @@ const tripLabels = { 'one-way': '單程', 'round-trip': '來回' };
 const phases = { verified: '已核對', read: '已讀取，無新增可核對資料', unreadable: '未能辨識資料', error: '讀取失敗', pending: '待取得票價來源授權' };
 const number = new Intl.NumberFormat('zh-TW');
 const taipei = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei'});
+const promoDate = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', month:'numeric', day:'numeric'});
 const dateTime = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
 const dateLabel = value => value?.slice(0,10).replaceAll('-', '/') || '未公布';
 const timeLabel = value => Number.isFinite(Date.parse(value)) ? dateTime.format(Date.parse(value)) : '未公布';
@@ -144,16 +145,21 @@ function promoCard(row, expired = false) {
   top.append(heading);
   if (!expired) top.append(price(row, 'promo-price'));
   const info = el('div', null, 'promo-info');
-  if (row.route) info.append(el('p', row.route, 'itin'));
+  if (row.route && !row.codesByRoute?.length) info.append(el('p', row.route, 'itin'));
   const tags = [row.tripType && tripLabels[row.tripType], row.tax && row.tax !== 'unknown' && taxLabels[row.tax]].filter(Boolean);
   if (tags.length) info.append(el('p', tags.join(' · '), 'meta'));
-  const window = [row.saleStartAt && timeLabel(row.saleStartAt) + ' 開賣', row.saleEndAt && dayEndLabel(row.saleEndAt) + ' 截止'].filter(Boolean);
+  const window = [
+    row.saleStartAt && (row.saleStartHasTime ? timeLabel(row.saleStartAt) : promoDate.format(Date.parse(row.saleStartAt))) + ' 開賣',
+    row.saleEndAt && (row.saleEndHasTime ? dayEndLabel(row.saleEndAt) : promoDate.format(Date.parse(row.saleEndAt) - 60000)) + ' 截止',
+  ].filter(Boolean);
   if (!row.saleEndAt) window.push(row.eligibility || '截止日未公布');
   info.append(el('p', window.join(' · '), 'meta'));
   if (row.eligibility && row.saleEndAt) info.append(el('p', row.eligibility, 'meta'));
   if (row.travelStart || row.travelEnd) info.append(el('p', '搭乘 ' + [row.travelStart && dateLabel(row.travelStart), row.travelEnd && dateLabel(row.travelEnd)].filter(Boolean).join(' 至 '), 'meta'));
   if (!expired && row.codes?.length) {
-    info.append(el('p', '代碼 ' + row.codes.join(' ／ '), 'codes'));
+    if (row.codesByRoute?.length) {
+      for (const item of row.codesByRoute) info.append(el('p', item.route + '　' + item.code, 'codes'));
+    } else info.append(el('p', '代碼 ' + row.codes.join(' ／ '), 'codes'));
   }
   const footer = el('div', null, 'promo-actions');
   const sources = el('div', null, 'meta');

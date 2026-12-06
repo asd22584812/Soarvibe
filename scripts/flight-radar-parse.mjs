@@ -170,7 +170,10 @@ export function extractPromotions(html, source, now) {
   const discount = (title + ' ' + text.slice(0, 3200)).match(/(?:最高(?:可)?(?:可享|享|現折|折抵)?\s*(?:TWD|NT\$|新[台臺]幣)\s*[\d,]+\s*(?:元)?(?:折扣|折抵)?|\d{2}\s*折起?|買[一1]送[一1])/i)?.[0];
   const codes = [...new Set([...text.matchAll(/(?:優惠|促銷)(?:代碼|編號|碼)\s*[:：「『" ]*([A-Z][A-Z0-9]{4,19})/g)].map(match => match[1]))];
   // Undated guide pages and generic marketing copy require explicit route, pricing and an onward offer link.
-  const cathayRoutes = [...text.matchAll(/(?:預訂|機票，輸入|；預訂)((?:台北|高雄)[^。；，]{2,65}往返[^。；，]{2,50}機票)/g)].map(match => match[1]);
+  const routeMatches = [...text.slice(0, 3500).matchAll(/((?:台北(?:或高雄)?|高雄)往返[^。；，]{2,35}?)機票，輸入優惠編號「([A-Z][A-Z0-9]{4,19})」/g)]
+    .map(match => ({ route:match[1], code:match[2] }));
+  const codesByRoute = routeMatches.filter((item, index) => routeMatches.findIndex(other => other.code === item.code) === index);
+  const cathayRoutes = [...new Set(codesByRoute.map(item => item.route))];
   const scope = (cathayRoutes.length ? cathayRoutes.join('、') : null) || text.match(/(?:適用航線|適用航點|適用路線|優惠航線)\s*[:：]?\s*([^。；;]{3,95})/)?.[1]
     || text.match(/(?:從|由)?(?:台灣|臺灣|台北(?:及高雄)?|高雄|台中|桃園)(?:出發|飛往|往返)\s*([^。；;，,]{2,85})/)?.[0];
   const ongoing = !saleEnd && !sale.start && scope && (financial || discount || codes.length) &&
@@ -184,8 +187,9 @@ export function extractPromotions(html, source, now) {
     price: financial ? Number(financial[3].replaceAll(',', '')) : null, currency: financial ? 'TWD' : null,
     tax: financial ? (financial[2] === '含稅' ? 'included' : 'excluded') : 'unknown',
     tripType: financial ? (financial[1] === '單程' ? 'one-way' : 'round-trip') : null,
-    discount: discount || null, codes, regions, route: scope?.trim() || null,
+    discount: discount || null, codes, codesByRoute, regions, route: scope?.trim() || null,
     saleStartAt: sale.start ? stamp(sale.start.at) : null, saleEndAt: saleEnd ? stamp(saleEnd) : null,
+    saleStartHasTime: Boolean(sale.start?.time), saleEndHasTime: Boolean(sale.end?.time),
     travelStart: travel.start?.iso || null, travelEnd: travel.end?.iso || null,
     lastVerifiedAt: stamp(now), expiresAt: stamp(saleEnd || Math.max(now, sale.start?.at || 0) + 2 * day),
     verificationStatus: 'verified', sourceUrl: source.url, discovery: source.discovery || [],
@@ -218,7 +222,7 @@ function extractLion(html, source, now) {
       title: destination + '來回限量搶購', kind: 'limited', price: flat && amount > 0 ? amount : null,
       currency: flat && amount > 0 ? 'TWD' : null, discount: flat ? null : '買一送一', codes: [],
       tax: 'included', tripType: 'round-trip', regions: regionList(destination), route: destination,
-      saleStartAt: stamp(start), saleEndAt: null, travelStart: travel.start.iso, travelEnd: travel.end.iso,
+      saleStartAt: stamp(start), saleEndAt: null, saleStartHasTime: true, travelStart: travel.start.iso, travelEnd: travel.end.iso,
       lastVerifiedAt: stamp(now), expiresAt: stamp(expiry), verificationStatus: 'verified', sourceUrl: source.url,
       discovery: source.discovery || [], eligibility: flat ? '限量，售完為止' : '限兩位成人同筆訂購，售完為止',
     }];
