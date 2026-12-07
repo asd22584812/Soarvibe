@@ -22,6 +22,8 @@ let saved = readSaved();
 let limits = new Map();
 let refreshTimer;
 let requestGeneration = 0;
+let searching = false;
+let applied = readFareFilters();
 
 function readSaved() {
   try {
@@ -107,7 +109,8 @@ function saveButton(row, type) {
 function price(row, className) {
   const amount = el('div', null, className);
   if (row.price != null && row.currency) {
-    amount.append(el('small', row.currency), document.createTextNode(number.format(row.price)), el('small', ' 起'));
+    amount.append(el('small', row.currency), document.createTextNode(number.format(row.price)));
+    if (row.publisher !== '雄獅旅遊') amount.append(el('small', '起'));
   } else {
     amount.textContent = row.discount || '優惠詳情';
     amount.classList.add('discount');
@@ -190,6 +193,7 @@ function showState(container, state, title, detail) {
 }
 
 function readResults(container) {
+  if (feed) return true;
   if (phase === 'loading') showState(container, 'loading', '正在查閱最新資料…');
   if (phase === 'error' && !feed) showState(container, 'error', '暫時無法載入', '請稍後再試。');
   return Boolean(feed);
@@ -200,16 +204,82 @@ function within(iso, selected, tolerance) {
   return iso && Math.abs(Date.parse(iso) - Date.parse(selected)) <= tolerance * 86400000;
 }
 
+function readFareFilters() {
+  return {
+    origin: $('origin').value, destination: $('destination').value, trip: $('trip').value,
+    mode: $('date-mode').value, month: $('month').value, day: $('day').value,
+    flex: Number($('flex').value), returning: $('return-day').value,
+  };
+}
+
 function filteredFares() {
-  const origin = $('origin').value, destination = $('destination').value, trip = $('trip').value;
-  const mode = $('date-mode').value, month = $('month').value, day = $('day').value;
-  const flex = Number($('flex').value), returning = $('return-day').value;
+  const {origin, destination, trip, mode, month, day, flex, returning} = applied;
   return feed.fares.filter(row => isCurrent(row) &&
     (!origin || row.originAirport === origin) &&
     (!destination || row.destinationAirport === destination || row.region === destination) &&
     (trip === 'all' || row.tripType === trip) &&
     (mode !== 'month' || !month || row.departureDate.startsWith(month)) &&
     (mode !== 'day' || (within(row.departureDate, day, flex) && (trip === 'one-way' || within(row.returnDate, returning, flex)))));
+}
+
+function matchesPromoDates(row, filters) {
+  if (filters.mode === 'any') return true;
+  if (!row.travelStart || !row.travelEnd) return false;
+  if (filters.mode === 'month') {
+    return row.travelStart.slice(0, 7) <= filters.month && row.travelEnd.slice(0, 7) >= filters.month;
+  }
+  const origin = Date.parse(filters.day);
+  const tolerance = filters.flex * 86400000;
+  const start = Date.parse(row.travelStart);
+  const end = Date.parse(row.travelEnd);
+  const returning = filters.trip === 'one-way' ? null : filters.returning;
+  return origin + tolerance >= start && origin - tolerance <= end &&
+    (!returning || (row.tripType === 'round-trip' && returning >= row.travelStart && returning <= row.travelEnd));
+}
+
+function pricedOfferCard(row) {
+  const card = el('article', null, 'fare-card offer-card');
+  const top = el('div', null, 'fare-top');
+  const place = el('div');
+  const upcoming = promoKind(row) === 'upcoming';
+  const route = row.publisher === '雄獅旅遊' && row.route ? row.route : '台灣出發優惠票價';
+  place.append(el('p', row.airline + (upcoming ? ' · 即將開賣' : ' · 活動價'), 'promo-label'),
+    el('h3', route, 'route'));
+  top.append(place, price(row, 'fare-price'));
+  const conditions = [tripLabels[row.tripType], taxLabels[row.tax]];
+  if (upcoming) {
+    const saleDate = Date.parse(row.saleStartAt);
+    conditions.push((row.saleStartHasTime ? timeLabel(row.saleStartAt) : promoDate.format(saleDate)) + ' 開賣');
+  } else if (row.saleEndAt) {
+    conditions.push(promoDate.format(Date.parse(row.saleEndAt) - 60000) + ' 截止');
+  }
+  const bar = el('div', null, 'fare-actions');
+  const actions = el('div', null, 'actions');
+  actions.append(saveButton(row, 'promo'), link('看活動', row.sourceUrl));
+  bar.append(el('span', (row.publisher || row.airline) + ' · ' + timeLabel(row.lastVerifiedAt), 'meta'), actions);
+  card.append(top, el('p', conditions.join(' · '), 'itin'));
+  if (row.travelStart && row.travelEnd) {
+    card.append(el('p', '搭乘 ' + dateLabel(row.travelStart) + '–' + dateLabel(row.travelEnd), 'meta'));
+  }
+  if (row.publisher !== '雄獅旅遊' && row.regions?.length) {
+    card.append(el('p', '適用地區含 ' + row.regions.join('、'), 'meta'));
+  }
+  card.append(bar);
+  return card;
+}
+
+function renderPricedOffers() {
+  const {origin, destination, trip} = applied;
+  const rows = feed.promotions.filter(row => isCurrent(row) && row.verificationStatus === 'verified' &&
+    Number.isFinite(row.price) && row.price > 0 && row.currency === 'TWD' &&
+    (!origin || row.originAirport === origin) &&
+    (!destination || row.destinationAirport === destination || row.regions?.includes(destination)) &&
+    (trip === 'all' || row.tripType === trip) && matchesPromoDates(row, applied));
+  rows.sort((a,b) => Number(promoKind(a)==='upcoming') - Number(promoKind(b)==='upcoming') || a.price - b.price);
+  $('offer-prices').hidden = !rows.length;
+  $('offer-price-count').textContent = rows.length + ' 則';
+  $('offer-items').replaceChildren();
+  visibleList($('offer-items'), rows, 'offer', pricedOfferCard, '更多活動票價');
 }
 
 const fareOrder = (a, b) => $('sort').value === 'date'
@@ -319,17 +389,17 @@ function renderFares() {
   const container = $('fare-results');
   if (!readResults(container)) return;
   const rows = filteredFares();
+  const sorted = rows.length > 0;
+  $('sort-field').hidden = !sorted;
+  renderPricedOffers();
   calendar(rows);
   if (!rows.length) {
     const failed = feed.sources.some(source => source.type === 'fares') && feed.sources.filter(source => source.type === 'fares').every(source => source.status === 'error');
     const pending = !feed.fares.some(row => isCurrent(row)) && feed.sources.some(source => source.type === 'fares' && source.status === 'pending');
-    showState(container, failed ? 'error' : 'empty', failed ? '票價來源暫時無法讀取' : pending ? '目前沒有可顯示的票價' : '目前沒有符合條件的票價',
-      failed ? '請稍後再試。' : pending ? '' : '可換一個出發機場、日期或航程。');
-    if (pending && feed.promotions.some(row => isCurrent(row))) {
-      const showPromos = el('button', '查看已核對的航空優惠', 'state-button');
-      showPromos.addEventListener('click', () => switchTab($('tab-promos'), true));
-      container.firstElementChild.append(showPromos);
-    }
+    const hasOffers = !$('offer-prices').hidden;
+    showState(container, failed ? 'error' : 'empty',
+      failed ? '暫時無法更新航班票價' : pending ? '航班票價來源尚未開通' : '目前沒有符合條件的航班票價',
+      failed || hasOffers ? '' : pending ? '可在航空優惠分頁查看各家活動。' : '試試其他機場、日期或航程。');
     return;
   }
   container.replaceChildren();
@@ -424,21 +494,34 @@ tabs.forEach((tab, index) => {
   });
 });
 
-$('filters').addEventListener('submit', event => event.preventDefault());
-for (const id of ['origin','destination','trip','date-mode','day','month','flex','return-day','sort','promo-kind','promo-region']) {
-  $(id).addEventListener('change', () => {
-    $('month-field').hidden = $('date-mode').value !== 'month';
-    $('day-field').hidden = $('date-mode').value !== 'day';
-    $('flex-field').hidden = $('date-mode').value !== 'day';
-    $('return-field').hidden = $('trip').value === 'one-way';
-    $('return-day').min = $('day').value || taipei.format(Date.now());
-    if ($('return-day').value && $('return-day').value < $('return-day').min) $('return-day').value = '';
-    limits = new Map();
-    renderTabs();
-  });
+function dateFields() {
+  const mode = $('date-mode').value;
+  $('month-field').hidden = mode !== 'month';
+  $('day-field').hidden = mode !== 'day';
+  $('flex-field').hidden = mode !== 'day';
+  $('return-field').hidden = $('trip').value === 'one-way';
+  $('month').required = mode === 'month';
+  $('day').required = mode === 'day';
+  $('return-day').min = $('day').value || taipei.format(Date.now());
+  if ($('return-day').value && $('return-day').value < $('return-day').min) $('return-day').value = '';
 }
+for (const id of ['trip','date-mode','day']) $(id).addEventListener('change', dateFields);
+for (const id of ['sort','promo-kind','promo-region']) {
+  $(id).addEventListener('change', () => { limits = new Map(); renderTabs(); });
+}
+$('filters').addEventListener('submit', event => {
+  event.preventDefault();
+  applied = readFareFilters();
+  limits = new Map();
+  searching = true;
+  $('search-fares').disabled = true;
+  $('search-label').textContent = '搜尋中…';
+  $('fare-results').setAttribute('aria-busy', 'true');
+  load(true);
+});
 $('day').min = taipei.format(Date.now());
 $('month').min = $('day').min.slice(0,7);
+dateFields();
 
 async function load(manual = false) {
   const generation = ++requestGeneration;
@@ -452,12 +535,15 @@ async function load(manual = false) {
     feed = data;
     phase = 'ready';
     migrateSaved();
-    const prior = $('destination').value;
+    const prior = $('destination').selectedOptions[0];
     const options = new Map(feed.fares.filter(row => isCurrent(row)).map(row => [row.destinationAirport,row.destinationCity]));
     $('airports').replaceChildren(...[...options].sort((a,b)=>a[1].localeCompare(b[1],'zh-TW')).map(([code,name]) => {
       const option = el('option', name + ' ' + code); option.value = code; return option;
     }));
-    if ([...$('destination').options].some(option => option.value === prior)) $('destination').value = prior;
+    if (prior?.value) {
+      if (![...$('destination').options].some(option => option.value === prior.value)) $('airports').append(prior);
+      $('destination').value = prior.value;
+    }
     renderSources();
   } catch {
     if (generation !== requestGeneration) return;
@@ -465,6 +551,13 @@ async function load(manual = false) {
     if (feed) $('source-results').prepend(el('p', '本次更新失敗，顯示上次已核對且仍在有效期內的資料。', 'meta'));
   }
   renderTabs();
+  if (searching) {
+    searching = false;
+    $('search-fares').disabled = false;
+    $('search-label').textContent = '搜尋機票';
+    $('fare-results').removeAttribute('aria-busy');
+    if (active === 'fares') $('fare-heading-text').focus({preventScroll:true});
+  }
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(load, manual ? 300000 : 600000);
 }

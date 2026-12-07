@@ -3,21 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#102a41">
+  <meta name="theme-color" content="#102c36">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>機票雷達｜SOARVIBE</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./flight-radar.css?v=v217">
-  <script type="module" src="./flight-radar.js?v=v217"></script>
+  <link rel="stylesheet" href="./flight-radar.css?v=v217.1">
+  <script type="module" src="./flight-radar.js?v=v217.1"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-inner">
       <a class="back" href="./index.html" aria-label="返回 SOARVIBE 首頁">‹</a>
-      <div><a class="brand" href="./index.html">SOARVIBE</a><h1>機票雷達</h1></div>
+      <a class="brand" href="./index.html">SOARVIBE</a>
     </div>
   </header>
-  <main class="shell">
+  <main class="shell radar-page">
+    <div class="radar-title">
+      <h1>機票雷達</h1>
+      <span class="route-mark" aria-hidden="true"><i></i><b>✈︎</b><i></i></span>
+    </div>
     <nav class="tabs" role="tablist" aria-label="機票雷達">
       <button id="tab-fares" role="tab" aria-controls="fares" aria-selected="true">低價機票</button>
       <button id="tab-promos" role="tab" aria-controls="promos" aria-selected="false" tabindex="-1">航空優惠</button>
@@ -26,11 +31,11 @@
 
     <section id="fares" role="tabpanel" aria-labelledby="tab-fares">
       <form id="filters" aria-label="機票搜尋條件">
-        <div class="filter-grid">
+        <div class="route-fields">
           <label>出發機場<select id="origin"><option value="">全台機場</option><option value="TPE">桃園 TPE</option><option value="TSA">松山 TSA</option><option value="RMQ">台中 RMQ</option><option value="KHH">高雄 KHH</option></select></label>
           <label>目的地<select id="destination"><option value="">不限目的地</option><optgroup label="地區"><option>日本</option><option>韓國</option><option>東南亞</option><option>港澳</option></optgroup><optgroup id="airports" label="機場"></optgroup></select></label>
         </div>
-        <div class="filter-grid">
+        <div class="trip-fields">
           <label>航程<select id="trip"><option value="all">不限航程</option><option value="one-way">單程</option><option value="round-trip">來回</option></select></label>
           <label>出發日期<select id="date-mode"><option value="any">彈性日期</option><option value="month">指定月份</option><option value="day">指定日期</option></select></label>
         </div>
@@ -40,10 +45,17 @@
           <label>前後天數<select id="flex"><option value="0">當天</option><option value="3">前後 3 天</option><option value="7">前後 7 天</option></select></label>
           <label id="return-field">回程日（選填）<input type="date" id="return-day"></label>
         </div>
+        <button id="search-fares" class="search-button" type="submit"><span class="search-icon" aria-hidden="true"></span><span id="search-label">搜尋機票</span></button>
       </form>
-      <p class="notice">航空公司公布的參考票價與出發日期。可售座位及結帳金額以訂位頁為準。</p>
-      <div class="section-head"><h2>低價航線</h2><label class="sort-label"><span class="sr-only">排序</span><select id="sort"><option value="price">價格由低到高</option><option value="date">出發日期最近</option></select></label></div>
+      <div id="fare-heading" class="section-head"><h2 id="fare-heading-text" tabindex="-1">低價航線</h2><label id="sort-field" class="sort-label" hidden><span class="sr-only">排序</span><select id="sort"><option value="price">價格由低到高</option><option value="date">出發日期最近</option></select></label></div>
       <div id="fare-results" aria-live="polite"></div>
+      <section id="offer-prices" hidden aria-labelledby="offer-price-title">
+        <div class="section-head offer-heading">
+          <h2 id="offer-price-title">航空公布票價</h2><span id="offer-price-count" class="total"></span>
+        </div>
+        <p class="notice">活動票價與適用期間，實際座位及金額以活動頁為準。</p>
+        <div id="offer-items"></div>
+      </section>
       <details id="date-guide" hidden>
         <summary>低價日期與月份</summary>
         <div id="calendar-controls"></div>
