@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-06T23:22:00.367Z",
+  "checkedAt": "2026-12-07T04:39:03.220Z",
   "sources": [
     {
       "name": "Aviasales",
@@ -145,15 +145,15 @@
       "type": "official",
       "status": "error",
       "count": 0,
-      "detail": "The operation was aborted due to timeout"
+      "detail": "robots.txt 跨站重新導向"
     },
     {
       "name": "聯合新聞網",
       "url": "https://udn.com/news/cate/2/6649",
       "type": "media",
       "status": "read",
-      "count": 1,
-      "pages": 2
+      "count": 0,
+      "pages": 1
     },
     {
       "name": "udn 女子漾",
@@ -353,7 +353,7 @@
       "saleEndHasTime": false,
       "travelStart": "2027-01-11",
       "travelEnd": "2027-10-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-08T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
@@ -401,7 +401,7 @@
       "saleEndHasTime": false,
       "travelStart": "2026-12-03",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-31T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://news.cathaypacific.com/%E5%9C%8B%E6%B3%B0%E8%88%AA%E7%A9%BA%E6%8E%A8%E5%87%BA%E9%9B%9912%E6%9C%83%E5%93%A1%E7%8D%A8%E5%AE%B6%E5%84%AA%E6%83%A0-%E6%9A%A2%E9%81%8A%E9%A6%99%E6%B8%AF-%E6%9D%B1%E5%8C%97%E4%BA%9E%E6%9C%80%E9%AB%98%E4%BA%ABtwd600%E6%8A%98%E6%89%A3",
@@ -428,7 +428,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-07T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -461,7 +461,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-08T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -494,7 +494,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-09T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -527,7 +527,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-10T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -558,7 +558,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-06T23:22:00.367Z",
+      "lastVerifiedAt": "2026-12-07T04:39:03.220Z",
       "expiresAt": "2026-12-11T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
