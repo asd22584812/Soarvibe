@@ -9,12 +9,18 @@
   <title>機票雷達｜SOARVIBE</title>
   <link rel="manifest" href="./manifest.json">
   <script>
-    if (navigator.standalone === true) document.documentElement.classList.add('home-screen');
+    if (navigator.standalone === true ||
+        (CSS.supports('-webkit-touch-callout', 'none') &&
+         matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)) {
+      document.documentElement.classList.add('sv-ios-home-screen');
+    }
   </script>
-  <link rel="stylesheet" href="./flight-radar.css?v=v217.2">
+  <link rel="stylesheet" href="./pwa-status-bar.css?v=v217.3">
+  <link rel="stylesheet" href="./flight-radar.css?v=v217.3">
   <script type="module" src="./flight-radar.js?v=v217.1"></script>
 </head>
 <body>
+  <div class="sv-status-edge" aria-hidden="true"></div>
   <header class="radar-header">
     <div class="shell radar-title">
       <a class="back" href="./" aria-label="返回 SOARVIBE 首頁">首頁</a>

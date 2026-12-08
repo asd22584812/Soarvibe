@@ -1,0 +1,61 @@
+:root {
+    --sv-status-color: #18343c;
+    --sv-status-top: max(92px, calc(env(safe-area-inset-top, 0px) + 30px));
+}
+
+:root.splash-pending { --sv-status-color: #1a237e; }
+
+.sv-status-edge { display: none; }
+
+/* WebKit samples a fixed, opaque box at the top centre of the viewport. */
+.sv-ios-home-screen .sv-status-edge {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--sv-status-top);
+    background-color: var(--sv-status-color);
+    pointer-events: none;
+    z-index: 2147483646;
+}
+
+.sv-ios-home-screen body > .app-shell {
+    box-sizing: border-box;
+    padding-top: var(--sv-status-top);
+}
+
+.sv-ios-home-screen body > .app-shell header.app-header {
+    padding-top: .45rem;
+}
+
+.sv-ios-home-screen #user-wall {
+    top: var(--sv-status-top);
+}
+
+.sv-ios-home-screen #user-wall .user-wall-header {
+    padding-top: .85rem;
+}
+
+.sv-ios-home-screen #cityJournal .cj-chrome,
+.sv-ios-home-screen #cityShares .cs-chrome,
+.sv-ios-home-screen #travelLedger .tl-header,
+.sv-ios-home-screen #soarvibeFeatured .featured-chrome,
+.sv-ios-home-screen #soarvibeFeaturedAdmin .svfa-chrome {
+    padding-top: calc(var(--sv-status-top) + 12px);
+}
+
+.sv-ios-home-screen #cityShares .cs-photo-viewer {
+    padding-top: var(--sv-status-top);
+}
+
+.sv-ios-home-screen #cityShares .cs-photo-viewer-close {
+    top: calc(var(--sv-status-top) + .65rem);
+}
+
+.sv-ios-home-screen #cityShares .cs-compose-page,
+.sv-ios-home-screen #cityShares .cs-page--detail.cs-page--no-media {
+    padding-top: calc(var(--sv-status-top) + 4.75rem);
+}
+
+.sv-ios-home-screen .booklet-preview-toolbar {
+    padding-top: calc(var(--sv-status-top) + .65rem);
+}
