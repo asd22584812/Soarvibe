@@ -13,14 +13,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SOARVIBE">
     <link rel="manifest" href="./manifest.json">
-    <script>
-        if (navigator.standalone === true ||
-            (CSS.supports('-webkit-touch-callout', 'none') &&
-                matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)) {
-            document.documentElement.classList.add('sv-ios-home-screen');
-        }
-    </script>
-    <link rel="stylesheet" href="./pwa-status-bar.css?v=v217.4">
     <link rel="apple-touch-icon" href="./soarvibe-logo.png">
     <title>SOARVIBE</title>
     <script>
@@ -3114,7 +3106,6 @@
     </style>
 </head>
 <body class="min-h-screen overflow-hidden flex items-center justify-center p-4">
-    <div class="sv-status-edge" aria-hidden="true"></div>
 
     <div id="soarvibe-splash" aria-hidden="true">
         <div class="soarvibe-splash-logo-wrap">
@@ -4723,7 +4714,7 @@
                 || window.location.protocol === 'file:';
             const isBossMode = isBoss || isLocalDev;
             /** Cloudflare Worker 後端（Gemini 多金鑰輪替 + Maps） */
-            const SOARVIBE_APP_BUILD = 'v217.4'
+            const SOARVIBE_APP_BUILD = 'v217.5'
             const SOARVIBE_API_BASE = 'https://soarvibe-api.soarvibe.workers.dev';
             const SOARVIBE_BACKEND_KEY_SENTINEL = 'backend-proxy';
             const GOOGLE_MAPS_API_KEY = '';
