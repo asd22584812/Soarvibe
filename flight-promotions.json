@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-08T05:27:57.248Z",
+  "checkedAt": "2026-12-08T17:12:23.388Z",
   "sources": [
     {
       "name": "Aviasales",
@@ -153,7 +153,7 @@
       "type": "media",
       "status": "read",
       "count": 0,
-      "pages": 1
+      "pages": 2
     },
     {
       "name": "udn 女子漾",
@@ -207,8 +207,8 @@
       "name": "亞洲航空",
       "url": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
       "type": "official",
-      "status": "verified",
-      "count": 1
+      "status": "read",
+      "count": 0
     },
     {
       "name": "中華航空",
@@ -237,7 +237,7 @@
       "url": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
       "type": "official",
       "status": "verified",
-      "count": 4
+      "count": 3
     },
     {
       "name": "日本航空",
@@ -330,42 +330,6 @@
   "fares": [],
   "promotions": [
     {
-      "id": "093bbadadc38608cb56e",
-      "airline": "亞洲航空",
-      "publisher": "亞洲航空",
-      "title": "AirAsia歡慶25週年生日慶！全航線全航班機票75折起",
-      "kind": "limited",
-      "price": 2320,
-      "currency": "TWD",
-      "tax": "included",
-      "tripType": "one-way",
-      "discount": "75折起",
-      "codes": [],
-      "codesByRoute": [],
-      "regions": [
-        "日本",
-        "東南亞"
-      ],
-      "route": "從台灣出發前往馬來西亞、泰國、菲律賓、日本等熱門旅遊目的地",
-      "saleStartAt": "2026-11-29T16:00:00.000Z",
-      "saleEndAt": "2026-12-08T16:00:00.000Z",
-      "saleStartHasTime": false,
-      "saleEndHasTime": false,
-      "travelStart": "2027-01-11",
-      "travelEnd": "2027-10-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
-      "expiresAt": "2026-12-08T16:00:00.000Z",
-      "verificationStatus": "verified",
-      "sourceUrl": "https://newsroom.airasia.com/news/airasia-celebrates-its-25th-birthday-with-25-off-all-seats-on-all-flights-tw",
-      "discovery": [
-        {
-          "name": "Skyscanner 編輯部",
-          "url": "https://www.skyscanner.com.tw/flights/advice/flight-deals-for-taiwan-departures"
-        }
-      ],
-      "legacyId": "34e4386bd2a3a7d98a67"
-    },
-    {
       "id": "d9151a041c2de5042697",
       "airline": "國泰航空",
       "publisher": "國泰航空",
@@ -401,44 +365,11 @@
       "saleEndHasTime": false,
       "travelStart": "2026-12-03",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
+      "lastVerifiedAt": "2026-12-08T17:12:23.388Z",
       "expiresAt": "2026-12-31T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://news.cathaypacific.com/%E5%9C%8B%E6%B3%B0%E8%88%AA%E7%A9%BA%E6%8E%A8%E5%87%BA%E9%9B%9912%E6%9C%83%E5%93%A1%E7%8D%A8%E5%AE%B6%E5%84%AA%E6%83%A0-%E6%9A%A2%E9%81%8A%E9%A6%99%E6%B8%AF-%E6%9D%B1%E5%8C%97%E4%BA%9E%E6%9C%80%E9%AB%98%E4%BA%ABtwd600%E6%8A%98%E6%89%A3",
       "discovery": []
-    },
-    {
-      "id": "79c92dd9f07ff82c944d",
-      "airline": "星宇航空",
-      "publisher": "雄獅旅遊",
-      "title": "宮古島來回限量搶購",
-      "kind": "limited",
-      "price": 2888,
-      "currency": "TWD",
-      "discount": null,
-      "codes": [],
-      "tax": "included",
-      "tripType": "round-trip",
-      "regions": [
-        "日本"
-      ],
-      "route": "宮古島",
-      "saleStartAt": "2026-12-08T02:00:00.000Z",
-      "saleEndAt": null,
-      "saleStartHasTime": true,
-      "travelStart": "2026-12-08",
-      "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
-      "expiresAt": "2026-12-08T16:00:00.000Z",
-      "verificationStatus": "verified",
-      "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
-      "discovery": [
-        {
-          "name": "udn 女子漾",
-          "url": "https://woman.udn.com/woman/amp/story/123162/9911380"
-        }
-      ],
-      "eligibility": "限量，售完為止"
     },
     {
       "id": "ee3631bc528b528a5f57",
@@ -461,7 +392,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
+      "lastVerifiedAt": "2026-12-08T17:12:23.388Z",
       "expiresAt": "2026-12-09T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -494,7 +425,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
+      "lastVerifiedAt": "2026-12-08T17:12:23.388Z",
       "expiresAt": "2026-12-10T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
@@ -525,7 +456,7 @@
       "saleStartHasTime": true,
       "travelStart": "2026-12-08",
       "travelEnd": "2027-06-30",
-      "lastVerifiedAt": "2026-12-08T05:27:57.248Z",
+      "lastVerifiedAt": "2026-12-08T17:12:23.388Z",
       "expiresAt": "2026-12-11T16:00:00.000Z",
       "verificationStatus": "verified",
       "sourceUrl": "https://event.liontravel.com/zh-tw/starlux-airlines/activity",
