@@ -1,10 +1,10 @@
-const CACHE_NAME = 'soarvibe-v217.3'
+const CACHE_NAME = 'soarvibe-v217.4'
 /* Phase 1C.1 cache bust ??travel ledger network-first + auth/config network-first */
 const STATIC_ASSETS = [
   './index.html',
   './flight-radar.html',
-  './flight-radar.css?v=v217.3',
-  './pwa-status-bar.css?v=v217.3',
+  './flight-radar.css?v=v217.4',
+  './pwa-status-bar.css?v=v217.4',
   './flight-radar.js?v=v217.1',
   './manifest.json',
   './feature-flags.js',

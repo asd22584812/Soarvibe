@@ -28,7 +28,7 @@ a, button, select, summary { -webkit-tap-highlight-color: transparent; }
   margin-inline: auto;
   padding-inline: max(15px, env(safe-area-inset-left)) max(15px, env(safe-area-inset-right));
 }
-:root.sv-ios-home-screen { --top: var(--sv-status-top); }
+:root.sv-ios-home-screen { --top: max(92px, calc(env(safe-area-inset-top, 0px) + 30px)); }
 .radar-header {
   position: sticky;
   top: 0;
