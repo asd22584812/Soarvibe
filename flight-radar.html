@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#102c36">
+  <meta name="theme-color" content="#f4f4eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>機票雷達｜SOARVIBE</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./flight-radar.css?v=v217.1">
+  <script>
+    if (navigator.standalone === true) document.documentElement.classList.add('home-screen');
+  </script>
+  <link rel="stylesheet" href="./flight-radar.css?v=v217.2">
   <script type="module" src="./flight-radar.js?v=v217.1"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell header-inner">
-      <a class="back" href="./index.html" aria-label="返回 SOARVIBE 首頁">‹</a>
-      <a class="brand" href="./index.html">SOARVIBE</a>
-    </div>
-  </header>
-  <main class="shell radar-page">
-    <div class="radar-title">
+  <header class="radar-header">
+    <div class="shell radar-title">
+      <a class="back" href="./" aria-label="返回 SOARVIBE 首頁">首頁</a>
       <h1>機票雷達</h1>
       <span class="route-mark" aria-hidden="true"><i></i><b>✈︎</b><i></i></span>
     </div>
+  </header>
+  <main class="shell radar-page">
     <nav class="tabs" role="tablist" aria-label="機票雷達">
       <button id="tab-fares" role="tab" aria-controls="fares" aria-selected="true">低價機票</button>
       <button id="tab-promos" role="tab" aria-controls="promos" aria-selected="false" tabindex="-1">航空優惠</button>
